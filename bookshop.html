@@ -11,7 +11,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dark Psychology Books: Spot &amp; Stop Manipulation | PsychoSculpt</title>
-    <meta name="description" content="Explore expert dark psychology books on manipulation, persuasion, and covert influence. Learn defensive tactics and protect your mind. 100% free library.">
+    <meta name="description"
+        content="Explore expert dark psychology books on manipulation, persuasion, and covert influence. Learn defensive tactics and protect your mind. 100% free library.">
     <link rel="canonical" href="https://psychosculpt5.blogspot.com/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
@@ -19,9 +20,11 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="PsychoSculpt Books">
     <meta property="og:title" content="Dark Psychology Books: Spot &amp; Stop Manipulation | PsychoSculpt">
-    <meta property="og:description" content="Curated dark psychology books on manipulation, persuasion, and covert influence. Learn defensive psychological tactics and protect your mind.">
+    <meta property="og:description"
+        content="Curated dark psychology books on manipulation, persuasion, and covert influence. Learn defensive psychological tactics and protect your mind.">
     <meta property="og:url" content="https://psychosculpt5.blogspot.com/">
-    <meta property="og:image" content="https://i.postimg.cc/2SsNZs22/dark-psychology-jonathan-mind.webp"> <!-- imgbb was: https://i.ibb.co/0pwr7mCk/dark-psychology-jonathan-mind.webp -->
+    <meta property="og:image" content="https://i.postimg.cc/2SsNZs22/dark-psychology-jonathan-mind.webp">
+    <!-- imgbb was: https://i.ibb.co/0pwr7mCk/dark-psychology-jonathan-mind.webp -->
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Dark Psychology Books Collection - PsychoSculpt Library">
@@ -31,8 +34,10 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@psychosculpt">
     <meta name="twitter:title" content="Dark Psychology Books: Spot &amp; Stop Manipulation">
-    <meta name="twitter:description" content="Curated dark psychology books decoding manipulation, persuasion, and cognitive defense. Free library access.">
-    <meta name="twitter:image" content="https://i.postimg.cc/2SsNZs22/dark-psychology-jonathan-mind.webp"> <!-- imgbb was: https://i.ibb.co/0pwr7mCk/dark-psychology-jonathan-mind.webp -->
+    <meta name="twitter:description"
+        content="Curated dark psychology books decoding manipulation, persuasion, and cognitive defense. Free library access.">
+    <meta name="twitter:image" content="https://i.postimg.cc/2SsNZs22/dark-psychology-jonathan-mind.webp">
+    <!-- imgbb was: https://i.ibb.co/0pwr7mCk/dark-psychology-jonathan-mind.webp -->
     <meta name="twitter:image:alt" content="Dark Psychology Books Collection">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,25 +49,25 @@
 
     <style>
         :root {
-            --red-900: #3D0000;
-            --red-800: #5C0000;
-            --red-700: #8B0000;
-            --red-600: #B30000;
-            --red-500: #D40000;
-            --red-400: #FF2222;
-            --red-300: #FF6666;
-            --red-glow: rgba(180, 0, 0, 0.35);
-            --bg: #060606;
-            --bg-2: #0D0000;
-            --surface: rgba(20, 4, 4, 0.8);
-            --surface-2: rgba(40, 8, 8, 0.6);
-            --border: rgba(139, 0, 0, 0.25);
-            --border-hot: rgba(212, 0, 0, 0.6);
-            --text: #F0E6E6;
-            --text-muted: #9A7070;
-            --text-dim: #5A3A3A;
-            --gold: #C9A84C;
-            --gold-light: #E8C96A;
+            --red-900: #2a0808;
+            --red-800: #420d0d;
+            --red-700: #731313;
+            --red-600: #8a1919;
+            --red-500: #a32222;
+            --red-400: #c23b3b;
+            --red-300: #d66161;
+            --red-glow: transparent;
+            --bg: #0e0d0c;
+            --bg-2: #141210;
+            --surface: #181614;
+            --surface-2: #211e1b;
+            --border: rgba(239, 233, 222, 0.08);
+            --border-hot: rgba(160, 40, 40, 0.45);
+            --text: #efe9de;
+            --text-muted: #aaa398;
+            --text-dim: #7b7266;
+            --gold: #c29d47;
+            --gold-light: #dfbc62;
         }
 
         * {
@@ -117,27 +122,14 @@
             font-family: 'DM Mono', monospace;
         }
 
-        /* Liquid-Foil Text Shimmer */
+        /* Typography accents */
         .serif em,
         .sec-title em,
         .contact-info h2 em,
         .footer-brand em {
-            background: linear-gradient(90deg, var(--red-400) 0%, #ffffff 25%, var(--red-400) 50%, var(--red-500) 100%);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: text-shimmer 6s linear infinite;
+            color: var(--text);
             font-style: italic;
-        }
-
-        @keyframes text-shimmer {
-            0% {
-                background-position: 200% center;
-            }
-
-            100% {
-                background-position: -200% center;
-            }
+            font-weight: 400;
         }
 
         /* ── PRELOADER CURTAIN ── */
@@ -145,15 +137,17 @@
             position: fixed;
             inset: 0;
             z-index: 99999;
-            background: #060606;
+            background: #0e0d0c;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .preloader.loaded {
-            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-8px);
         }
 
         .preloader-inner {
@@ -161,21 +155,16 @@
         }
 
         .preloader-logo {
-            font-size: 3rem;
-            background: linear-gradient(135deg, var(--red-700), var(--red-400));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: pulse-logo 2s infinite ease-in-out;
-            margin-bottom: 24px;
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
         }
 
         .preloader-bar-wrap {
-            width: 160px;
-            height: 2px;
-            background: rgba(139, 0, 0, 0.1);
-            margin: 0 auto 16px;
-            border-radius: 1px;
-            overflow: hidden;
+            width: 140px;
+            height: 1px;
+            background: var(--border);
+            margin: 0 auto 14px;
             position: relative;
         }
 
@@ -185,31 +174,14 @@
             left: 0;
             bottom: 0;
             width: 0%;
-            background: var(--red-600);
-            box-shadow: 0 0 10px var(--red-400);
+            background: var(--text-muted);
             transition: width 0.1s linear;
         }
 
         .preloader-text {
-            font-size: 0.72rem;
-            letter-spacing: 0.1em;
-            color: var(--text-muted);
-        }
-
-        @keyframes pulse-logo {
-
-            0%,
-            100% {
-                transform: scale(1);
-                opacity: 0.8;
-                filter: drop-shadow(0 0 5px rgba(212, 0, 0, 0));
-            }
-
-            50% {
-                transform: scale(1.08);
-                opacity: 1;
-                filter: drop-shadow(0 0 15px rgba(212, 0, 0, 0.5));
-            }
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            color: var(--text-dim);
         }
 
         /* ── ANIMATIONS ── */
@@ -324,52 +296,29 @@
             transform: translateX(0);
         }
 
-        /* ── TICKER ── */
-        .ticker-bar {
-            background: var(--red-700);
-            padding: 8px 0;
-            overflow: hidden;
-            white-space: nowrap;
-        }
-
-        .ticker-track {
-            display: inline-flex;
-            gap: 60px;
-            animation: ticker 30s linear infinite;
-        }
-
-        .ticker-item {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.7rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.85);
-        }
-
-        .ticker-item span {
-            color: rgba(255, 255, 255, 0.4);
-            margin: 0 8px;
-        }
-
         /* ── HEADER ── */
         header {
             position: fixed;
             top: 0;
+            left: 0;
             width: 100%;
             z-index: 500;
-            transition: all 0.4s ease;
+            background: rgba(14, 13, 12, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            transition: background 0.3s ease, border-color 0.3s ease;
         }
 
         header.scrolled {
-            background: rgba(6, 0, 0, 0.95);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border);
+            background: rgba(14, 13, 12, 0.96);
+            border-bottom: 1px solid rgba(239, 233, 222, 0.1);
         }
 
         .nav-inner {
-            max-width: 1400px;
+            max-width: 1360px;
             margin: 0 auto;
-            padding: 20px 40px;
+            padding: 14px 32px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -383,44 +332,59 @@
         }
 
         .logo-icon {
-            width: 36px;
-            height: 36px;
-            background: linear-gradient(135deg, var(--red-700), var(--red-500));
-            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 4px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
-            color: white;
+            font-size: 13px;
+            color: var(--text-muted);
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .logo:hover .logo-icon {
+            border-color: rgba(239, 233, 222, 0.2);
+            color: var(--text);
         }
 
         .logo-text {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: 600;
             color: var(--text);
             line-height: 1;
+            letter-spacing: 0.01em;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
         }
 
-        .logo-text em {
-            color: var(--red-400);
-            font-style: normal;
+        .logo-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 400;
+            color: var(--text-dim);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 32px;
+            gap: 28px;
             list-style: none;
         }
 
         .nav-links a {
             text-decoration: none;
             color: var(--text-muted);
-            font-size: 0.82rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            transition: color 0.2s;
+            font-size: 0.84rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            transition: color 0.15s ease;
         }
 
         .nav-links a:hover {
@@ -428,127 +392,142 @@
         }
 
         .nav-cta {
-            background: var(--red-700);
-            color: white !important;
-            padding: 8px 20px;
-            border-radius: 4px;
-            transition: background 0.2s !important;
+            background: var(--surface-2) !important;
+            border: 1px solid var(--border);
+            color: var(--text) !important;
+            padding: 7px 16px !important;
+            border-radius: 3px;
+            font-size: 0.8rem !important;
+            font-weight: 500;
+            transition: all 0.15s ease !important;
         }
 
         .nav-cta:hover {
             background: var(--red-600) !important;
-            color: white !important;
+            border-color: var(--red-600) !important;
+            color: #efe9de !important;
         }
 
         /* ── HERO ── */
         .hero {
             position: relative;
-            min-height: 100vh;
+            min-height: 88vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 120px 40px 80px;
+            padding: 128px 32px 80px;
             overflow: hidden;
+            background: #0e0d0c;
         }
 
-        /* Background layers */
         .hero-bg {
             position: absolute;
             inset: 0;
             background:
-                radial-gradient(ellipse 80% 60% at 20% 50%, rgba(100, 0, 0, 0.18) 0%, transparent 60%),
-                radial-gradient(ellipse 60% 80% at 80% 20%, rgba(60, 0, 0, 0.12) 0%, transparent 50%),
-                linear-gradient(180deg, #0D0000 0%, #060606 100%);
+                radial-gradient(circle 580px at var(--mouse-x, 75%) var(--mouse-y, 35%), rgba(138, 25, 25, 0.14) 0%, transparent 68%),
+                radial-gradient(circle 400px at 20% 70%, rgba(90, 15, 15, 0.06) 0%, transparent 50%),
+                #0e0d0c;
+            pointer-events: none;
+            will-change: background;
         }
 
-        .hero-grid {
+        /* Overdrive: grain texture on hero */
+        .hero::after {
+            content: '';
             position: absolute;
             inset: 0;
-            background-image:
-                linear-gradient(rgba(139, 0, 0, 0.06) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(139, 0, 0, 0.06) 1px, transparent 1px);
-            background-size: 60px 60px;
-            mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-        }
-
-        /* Floating orbs */
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
+            z-index: 1;
             pointer-events: none;
+            opacity: 0.06;
+            mix-blend-mode: screen;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 220px 220px;
         }
 
-        .orb-1 {
-            width: 400px;
-            height: 400px;
-            background: rgba(120, 0, 0, 0.15);
-            top: 10%;
-            left: -5%;
-            animation: float 8s ease-in-out infinite;
+        /* Overdrive: cinematic horizontal rule that reveals on load */
+        .hero-rule {
+            display: block;
+            width: 0;
+            height: 1px;
+            background: rgba(201, 168, 76, 0.3);
+            margin-bottom: 20px;
+            animation: ruleExpand 0.9s cubic-bezier(.16, 1, .3, 1) 0.1s both;
         }
 
-        .orb-2 {
-            width: 300px;
-            height: 300px;
-            background: rgba(80, 0, 0, 0.1);
-            bottom: 20%;
-            right: 5%;
-            animation: float 10s ease-in-out infinite 2s;
-        }
+        @keyframes ruleExpand {
+            from {
+                width: 0;
+                opacity: 0;
+            }
 
-        .orb-3 {
-            width: 200px;
-            height: 200px;
-            background: rgba(180, 0, 0, 0.08);
-            top: 50%;
-            left: 50%;
-            animation: float 6s ease-in-out infinite 4s;
+            to {
+                width: 48px;
+                opacity: 1;
+            }
         }
 
         .hero-content {
             position: relative;
             z-index: 2;
-            max-width: 1400px;
+            max-width: 1360px;
             margin: 0 auto;
             width: 100%;
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 64px;
             align-items: center;
+        }
+
+        .hero-editorial {
+            max-width: 540px;
+            width: 100%;
+            justify-self: start;
+        }
+
+        @media (min-width: 1200px) {
+            .hero {
+                min-height: 90vh;
+                padding: 136px 48px 88px;
+            }
+
+            .hero-content {
+                max-width: 1440px;
+                grid-template-columns: minmax(460px, 44%) minmax(540px, 56%);
+                gap: clamp(48px, 5vw, 84px);
+            }
         }
 
         .hero-label {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(139, 0, 0, 0.15);
-            border: 1px solid var(--border-hot);
-            padding: 6px 14px;
-            border-radius: 3px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 5px 12px;
+            border-radius: 2px;
             font-family: 'DM Mono', monospace;
             font-size: 0.68rem;
-            letter-spacing: 0.2em;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: var(--red-300);
-            margin-bottom: 28px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
             animation: fadeIn 0.6s ease-out;
         }
 
         .hero-label::before {
             content: '';
-            width: 6px;
-            height: 6px;
-            background: var(--red-400);
-            border-radius: 50%;
-            animation: pulse-glow 2s infinite;
+            width: 5px;
+            height: 5px;
+            background: var(--text-dim);
+            border-radius: 1px;
         }
 
         .hero-title {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(3rem, 5vw, 5.5rem);
-            font-weight: 300;
-            line-height: 1.05;
+            font-size: clamp(3rem, 5.2vw, 4.85rem);
+            font-weight: 600;
+            line-height: 1.04;
+            letter-spacing: -0.02em;
             color: var(--text);
             margin-bottom: 24px;
             animation: fadeUp 0.8s ease-out 0.2s both;
@@ -556,87 +535,76 @@
 
         .hero-title em {
             font-style: italic;
+            font-weight: 400;
+            font-size: 0.88em;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
             color: var(--red-400);
             display: block;
-        }
-
-        .hero-title strong {
-            font-weight: 700;
-            display: block;
+            margin-top: 8px;
         }
 
         .hero-sub {
-            font-size: 1rem;
+            font-size: 0.98rem;
             color: var(--text-muted);
-            line-height: 1.8;
-            max-width: 480px;
-            margin-bottom: 40px;
+            line-height: 1.7;
+            max-width: 520px;
+            margin-bottom: 32px;
             animation: fadeUp 0.8s ease-out 0.4s both;
         }
 
         .hero-actions {
             display: flex;
-            gap: 16px;
+            gap: 12px;
             flex-wrap: wrap;
+            align-items: center;
             animation: fadeUp 0.8s ease-out 0.6s both;
         }
 
         .btn-primary {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            background: linear-gradient(135deg, var(--red-700), var(--red-600));
-            color: white;
-            padding: 14px 32px;
-            border-radius: 4px;
+            gap: 8px;
+            background: var(--red-600);
+            color: #efe9de;
+            padding: 12px 24px;
+            border-radius: 3px;
             font-size: 0.88rem;
             font-weight: 500;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.01em;
             text-decoration: none;
-            border: none;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
             cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn-primary::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -100%;
-            width: 60%;
-            height: 200%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
-            animation: shimmer 3s infinite;
+            transition: background 0.15s ease, border-color 0.15s ease;
         }
 
         .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(139, 0, 0, 0.45);
-            background: linear-gradient(135deg, var(--red-600), var(--red-500));
+            background: var(--red-500);
+            border-color: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
         }
 
         .btn-ghost {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            background: transparent;
-            color: var(--text-muted);
-            padding: 14px 28px;
-            border-radius: 4px;
+            gap: 8px;
+            background: var(--surface);
+            color: var(--text);
+            padding: 12px 24px;
+            border-radius: 3px;
             font-size: 0.88rem;
             font-weight: 500;
             border: 1px solid var(--border);
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
             text-decoration: none;
         }
 
         .btn-ghost:hover {
-            border-color: var(--border-hot);
+            border-color: rgba(239, 233, 222, 0.16);
             color: var(--text);
-            background: rgba(139, 0, 0, 0.08);
+            background: var(--surface-2);
         }
 
         /* ── CORE 3D CSS BOOK SYSTEM ── */
@@ -787,114 +755,454 @@
             transform-origin: top left;
         }
 
-        /* ── HERO BOOK STACK 3D ── */
+        /* ── HERO 3D BOOK STACK (Impeccable Overdrive from slides/index.html) ── */
         .hero-visual {
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            animation: fadeIn 1s ease-out 0.3s both;
+            perspective: 1400px;
+            perspective-origin: 50% 50%;
+            animation: heroStackIn 1.2s cubic-bezier(.16, 1, .3, 1) 0.3s both;
+        }
+
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            width: clamp(380px, 32vw, 540px);
+            height: clamp(380px, 32vw, 540px);
+            background: radial-gradient(circle, rgba(160, 20, 20, 0.16) 0%, rgba(90, 8, 8, 0.06) 50%, transparent 72%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(28px);
+            transform: translateZ(-100px);
+        }
+
+        @keyframes heroStackIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px) rotateY(-15deg);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0) rotateY(0deg);
+            }
         }
 
         .book-stack-3d {
             position: relative;
-            width: 280px;
-            height: 380px;
-            perspective: 1500px;
+            width: 360px;
+            height: 420px;
+            perspective: 1600px;
+            perspective-origin: 50% 45%;
             transform-style: preserve-3d;
+            animation: stackFloating 7s ease-in-out infinite alternate;
         }
 
-        .stack-card-3d {
-            position: absolute;
-            width: 200px;
-            height: 280px;
-            transform-style: preserve-3d;
-            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
-        }
-
-        .stack-card-3d:nth-child(1) {
-            top: 60px;
-            left: 80px;
-            --base-rotY: 15deg;
-            --base-rotX: 8deg;
-            --base-rotZ: 8deg;
-            --base-transZ: -40px;
-            z-index: 1;
-        }
-
-        .stack-card-3d:nth-child(2) {
-            top: 30px;
-            left: 40px;
-            --base-rotY: 5deg;
-            --base-rotX: 5deg;
-            --base-rotZ: 3deg;
-            --base-transZ: -20px;
-            z-index: 2;
-        }
-
-        .stack-card-3d:nth-child(3) {
-            top: 0;
-            left: 0;
-            --base-rotY: -8deg;
-            --base-rotX: 3deg;
-            --base-rotZ: -2deg;
-            --base-transZ: 0px;
-            z-index: 3;
-        }
-
-        .stack-card-3d {
-            transform:
-                translateZ(calc(var(--base-transZ) + var(--scroll-drift-z, 0px))) translateX(var(--scroll-drift-x, 0px)) translateY(var(--scroll-drift-y, 0px)) rotateX(calc(var(--base-rotX) + var(--scroll-rot-x, 0deg))) rotateY(calc(var(--base-rotY) + var(--scroll-rot-y, 0deg))) rotateZ(calc(var(--base-rotZ) + var(--scroll-rot-z, 0deg)));
-        }
-
-        @keyframes float3D {
-
-            0%,
-            100% {
-                transform: translateZ(calc(var(--base-transZ) + var(--scroll-drift-z, 0px))) translateX(var(--scroll-drift-x, 0px)) translateY(calc(var(--scroll-drift-y, 0px) - 6px)) rotateX(calc(var(--base-rotX) + var(--scroll-rot-x, 0deg))) rotateY(calc(var(--base-rotY) + var(--scroll-rot-y, 0deg))) rotateZ(calc(var(--base-rotZ) + var(--scroll-rot-z, 0deg)));
+        @keyframes stackFloating {
+            0% {
+                transform: translateY(0px) rotateX(0deg) rotateY(0deg);
             }
 
             50% {
-                transform: translateZ(calc(var(--base-transZ) + var(--scroll-drift-z, 0px))) translateX(var(--scroll-drift-x, 0px)) translateY(calc(var(--scroll-drift-y, 0px) + 6px)) rotateX(calc(var(--base-rotX) + var(--scroll-rot-x, 0deg))) rotateY(calc(var(--base-rotY) + var(--scroll-rot-y, 0deg))) rotateZ(calc(var(--base-rotZ) + var(--scroll-rot-z, 0deg)));
+                transform: translateY(-12px) rotateX(2deg) rotateY(-2deg);
+            }
+
+            100% {
+                transform: translateY(6px) rotateX(-1.2deg) rotateY(1.5deg);
             }
         }
 
-        .stack-card-3d:nth-child(3) {
-            animation: float3D 6s ease-in-out infinite;
+        /* Ambient multi-stage ground contact shadow */
+        .book-stack-3d::after {
+            content: '';
+            position: absolute;
+            bottom: -36px;
+            left: -5%;
+            width: 110%;
+            height: 48px;
+            background:
+                radial-gradient(ellipse 65% 50% at 50% 50%, rgba(0, 0, 0, 0.88) 0%, rgba(14, 2, 2, 0.45) 45%, transparent 75%),
+                radial-gradient(ellipse 40% 30% at 30% 60%, rgba(0, 0, 0, 0.65) 0%, transparent 70%);
+            filter: blur(12px);
+            pointer-events: none;
+            z-index: 0;
+            transform: translateZ(-80px) rotateX(80deg);
+        }
+
+        /* Individual 3D Book Item */
+        .book-3d-shelf-item {
+            position: absolute;
+            width: 235px;
+            height: 350px;
+            transform-style: preserve-3d;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            cursor: pointer;
+            outline: none;
+            will-change: transform;
+            transition: box-shadow 0.4s ease;
+        }
+
+        .book-3d-box {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+            border-radius: 2px 5px 5px 2px;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+        }
+
+        /* 3D Stack Architectural Spacing & Base Orientations */
+        .book-3d-shelf-item:nth-child(1) {
+            top: 40px;
+            left: 125px;
+            --base-rotY: 20deg;
+            --base-rotX: 8deg;
+            --base-rotZ: 6deg;
+            --base-transZ: -65px;
+            z-index: 1;
+        }
+
+        .book-3d-shelf-item:nth-child(2) {
+            top: 20px;
+            left: 60px;
+            --base-rotY: 6deg;
+            --base-rotX: 6deg;
+            --base-rotZ: 2deg;
+            --base-transZ: -25px;
+            z-index: 2;
+        }
+
+        .book-3d-shelf-item:nth-child(3) {
+            top: 0;
+            left: 0;
+            --base-rotY: -10deg;
+            --base-rotX: 4deg;
+            --base-rotZ: -3deg;
+            --base-transZ: 20px;
+            z-index: 3;
+        }
+
+        /* Combined 3D Transform: Base + Mouse Parallax + Scroll Drift + Hover Lift */
+        .book-3d-shelf-item {
+            transform:
+                translateZ(calc(var(--base-transZ) + var(--scroll-drift-z, 0px) + var(--hover-lift-z, 0px))) translateX(calc(var(--scroll-drift-x, 0px) + var(--mouse-drift-x, 0px))) translateY(calc(var(--scroll-drift-y, 0px) + var(--mouse-drift-y, 0px) + var(--hover-lift-y, 0px))) rotateX(calc(var(--base-rotX) + var(--scroll-rot-x, 0deg) + var(--mouse-rot-x, 0deg))) rotateY(calc(var(--base-rotY) + var(--scroll-rot-y, 0deg) + var(--mouse-rot-y, 0deg) + var(--hover-rot-y, 0deg))) rotateZ(calc(var(--base-rotZ) + var(--scroll-rot-z, 0deg)));
+        }
+
+        /* Hover inspection effect */
+        .book-3d-shelf-item:hover {
+            --hover-lift-z: 75px;
+            --hover-lift-y: -14px;
+            --hover-rot-y: -10deg;
+            z-index: 10 !important;
+        }
+
+        @media (hover: hover) and (min-width: 1025px) {
+            .book-stack-3d:hover .book-3d-shelf-item:nth-child(1) .book-3d-box {
+                transform: translateX(32px) translateY(6px) rotateY(4deg);
+            }
+
+            .book-stack-3d:hover .book-3d-shelf-item:nth-child(2) .book-3d-box {
+                transform: translateY(-8px);
+            }
+
+            .book-stack-3d:hover .book-3d-shelf-item:nth-child(3) .book-3d-box {
+                transform: translateX(-24px) translateY(4px) rotateY(-4deg);
+            }
+
+            .book-3d-shelf-item:hover .book-3d-box {
+                transform: translateZ(55px) translateY(-14px) rotateY(-8deg) !important;
+            }
+        }
+
+        /* Desktop & Wide Screens Prominent 3D Shelf Stage */
+        @media (min-width: 1200px) {
+            .hero-visual {
+                perspective: 1800px;
+                perspective-origin: 50% 46%;
+                width: 100%;
+            }
+
+            .book-stack-3d {
+                width: 520px;
+                height: 510px;
+                perspective: 1800px;
+            }
+
+            .book-stack-3d::after {
+                bottom: -44px;
+                left: -8%;
+                width: 116%;
+                height: 56px;
+                filter: blur(16px);
+            }
+
+            .book-3d-shelf-item {
+                width: 275px;
+                height: 410px;
+            }
+
+            .book-3d-shelf-item:nth-child(1) {
+                top: 48px;
+                left: 195px;
+                --base-rotY: 20deg;
+                --base-rotX: 8deg;
+                --base-rotZ: 6deg;
+                --base-transZ: -70px;
+            }
+
+            .book-3d-shelf-item:nth-child(2) {
+                top: 24px;
+                left: 98px;
+                --base-rotY: 6deg;
+                --base-rotX: 6deg;
+                --base-rotZ: 2deg;
+                --base-transZ: -25px;
+            }
+
+            .book-3d-shelf-item:nth-child(3) {
+                top: 0;
+                left: 0;
+                --base-rotY: -10deg;
+                --base-rotX: 4deg;
+                --base-rotZ: -3deg;
+                --base-transZ: 25px;
+            }
+        }
+
+        /* Common Book Face */
+        .book-face {
+            position: absolute;
+            transform-origin: 50% 50%;
+        }
+
+        /* ── FRONT COVER ── */
+        .book-cover-front {
+            inset: 0;
+            z-index: 5;
+            transform: translateZ(20px);
+            border-radius: 2px 5px 5px 2px;
+            overflow: hidden;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            box-shadow:
+                0 25px 45px -18px rgba(0, 0, 0, 0.95),
+                0 0 20px -4px rgba(180, 0, 0, 0.25);
+            background-color: #0d0000;
+        }
+
+        .book-cover-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Cover sheen from slides/index.html (.cv::before) */
+        .book-cover-sheen {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0%, transparent 8%, transparent 92%, rgba(201, 168, 76, 0.14) 100%),
+                linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0%, transparent 16%);
+            pointer-events: none;
+            border-radius: 2px 5px 5px 2px;
+        }
+
+        /* ── SPINE (Precision match with slides/index.html .face.sp and .spine) ── */
+        .book-spine {
+            width: 40px;
+            height: 100%;
+            left: -20px;
+            top: 0;
+            transform: rotateY(-90deg);
+            background: var(--sp-bg, #1a0606);
+            box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.7);
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+            border-right: 1px solid rgba(0, 0, 0, 0.45);
+            border-radius: 3px 0 0 3px;
+            overflow: hidden;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .spine-inner {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7% 0 6%;
+            color: var(--sp-fg, #f7f3ea);
+        }
+
+        /* SVG Noise Texture on Spine from slides/index.html */
+        .spine-inner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23p)'/%3E%3C/svg%3E");
+            background-size: 140px 140px;
+            opacity: 0.5;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
+
+        /* Spine Bevel & Lighting Gradients from slides/index.html */
+        .spine-inner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0%, transparent 14%, transparent 86%, rgba(0, 0, 0, 0.45) 100%),
+                linear-gradient(0deg, rgba(0, 0, 0, 0.32) 0%, transparent 11%, transparent 89%, rgba(255, 255, 255, 0.08) 100%);
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), inset 0 0 16px rgba(0, 0, 0, 0.4);
+            pointer-events: none;
+        }
+
+        .sp-author {
+            position: relative;
+            z-index: 1;
+            flex: none;
+            max-width: 90%;
+            overflow: hidden;
+            white-space: nowrap;
+            font-family: "DM Mono", monospace;
+            font-weight: 500;
+            font-size: 8px;
+            line-height: 1;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            opacity: .85;
+            margin-bottom: 5%;
+        }
+
+        .sp-title-wrap {
+            position: relative;
+            z-index: 1;
+            flex: 1 1 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 0;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .sp-title {
+            display: block;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-family: "DM Sans", system-ui, sans-serif;
+            font-weight: 600;
+            font-size: 9.5px;
+            line-height: 1;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .sp-mark {
+            position: relative;
+            z-index: 1;
+            flex: none;
+            width: 36%;
+            height: 2.5px;
+            background: var(--sp-accent, #8a1919);
+            margin-top: auto;
+            opacity: 0.95;
+            box-shadow: 0 0 8px rgba(180, 0, 0, 0.4);
+        }
+
+        /* ── PAGES EDGES ── */
+        .book-pages-right {
+            width: 40px;
+            height: calc(100% - 6px);
+            top: 3px;
+            right: -20px;
+            transform: rotateY(90deg);
+            background: #ebe3d5;
+            background-image: repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0, 0, 0, 0.05) 2px, rgba(0, 0, 0, 0.05) 4px);
+            box-shadow: inset 8px 0 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .book-pages-top {
+            height: 40px;
+            width: calc(100% - 6px);
+            left: 3px;
+            top: -20px;
+            transform: rotateX(90deg);
+            background: #e4dbcb;
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.05) 2px, rgba(0, 0, 0, 0.05) 4px);
+            box-shadow: inset 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .book-pages-bottom {
+            height: 40px;
+            width: calc(100% - 6px);
+            left: 3px;
+            bottom: -20px;
+            transform: rotateX(-90deg);
+            background: #dcd2bf;
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.05) 2px, rgba(0, 0, 0, 0.05) 4px);
+            box-shadow: inset 0 -8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .book-cover-back {
+            inset: 0;
+            background: #100606;
+            transform: translateZ(-20px) rotateY(180deg);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+            border-radius: 5px 2px 2px 5px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
         }
 
         .hero-stats {
             display: flex;
-            gap: 24px;
-            margin-top: 48px;
+            gap: 28px;
+            align-items: baseline;
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
             animation: fadeUp 0.8s ease-out 0.8s both;
         }
 
         .stat-item {
-            text-align: center;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
         }
 
         .stat-num {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 2rem;
-            font-weight: 600;
-            color: var(--red-400);
+            font-size: 1.85rem;
+            font-weight: 500;
+            color: var(--text);
             display: block;
             line-height: 1;
+            font-variant-numeric: tabular-nums;
         }
 
         .stat-label {
-            font-size: 0.7rem;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
             color: var(--text-dim);
             text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-top: 4px;
+            letter-spacing: 0.08em;
             display: block;
         }
 
         .stat-divider {
             width: 1px;
+            height: 24px;
             background: var(--border);
+            align-self: center;
         }
 
         /* ── SEARCH STRIP ── */
@@ -1945,96 +2253,6 @@
             gap: 40px;
         }
 
-        /* ── OTP MODAL ── */
-        .otp-panel {
-            max-width: 450px;
-            margin: auto;
-            border: 1px solid var(--border-hot);
-            box-shadow: 0 30px 100px rgba(139, 0, 0, 0.4), inset 0 0 30px rgba(139, 0, 0, 0.1);
-            background: linear-gradient(135deg, var(--surface) 0%, rgba(15, 0, 0, 0.95) 100%);
-            backdrop-filter: blur(20px);
-        }
-
-        .otp-body {
-            padding: 40px;
-            text-align: center;
-        }
-
-        .otp-icon {
-            font-size: 2.5rem;
-            color: var(--red-500);
-            margin-bottom: 16px;
-            filter: drop-shadow(0 0 15px rgba(212, 0, 0, 0.4));
-        }
-
-        .otp-subtitle {
-            font-size: 0.85rem;
-            color: var(--gold);
-            margin-bottom: 24px;
-        }
-
-        .otp-desc {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 24px;
-            line-height: 1.5;
-        }
-
-        .otp-inputs {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-            margin-bottom: 24px;
-        }
-
-        .otp-box {
-            width: 50px;
-            height: 60px;
-            background: rgba(0, 0, 0, 0.5);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            text-align: center;
-            font-size: 1.5rem;
-            color: var(--text);
-            font-family: 'DM Mono', monospace;
-            transition: all 0.3s;
-        }
-
-        .otp-box:focus {
-            border-color: var(--red-500);
-            box-shadow: 0 0 15px rgba(139, 0, 0, 0.4);
-            outline: none;
-        }
-
-        .otp-error {
-            color: var(--red-400);
-            font-size: 0.8rem;
-            margin-top: 16px;
-            height: 16px;
-        }
-
-        .otp-resend {
-            margin-top: 16px;
-            font-size: 0.8rem;
-        }
-
-        .otp-resend a {
-            color: var(--text-dim);
-            text-decoration: underline;
-        }
-
-        .w-100 {
-            width: 100%;
-            justify-content: center;
-        }
-
-        .otp-success-icon {
-            font-size: 3rem;
-            color: #4caf50;
-            margin-bottom: 16px;
-            filter: drop-shadow(0 0 15px rgba(76, 175, 80, 0.4));
-        }
-
         .modal-cover {
             width: 220px;
             flex-shrink: 0;
@@ -2281,18 +2499,21 @@
 
             .nav-links {
                 position: fixed;
-                top: 80px;
+                top: 60px;
                 left: 0;
                 right: 0;
-                background: rgba(6, 0, 0, 0.98);
+                background: rgba(14, 13, 12, 0.98);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
                 flex-direction: column;
-                padding: 40px;
-                gap: 24px;
+                align-items: flex-start;
+                padding: 24px 32px;
+                gap: 20px;
                 border-bottom: 1px solid var(--border);
-                transform: translateY(-100%);
+                transform: translateY(-10px);
                 opacity: 0;
                 pointer-events: none;
-                transition: all 0.35s ease;
+                transition: opacity 0.25s ease, transform 0.25s ease;
             }
 
             .nav-links.active {
@@ -2356,11 +2577,17 @@
         @media (max-width: 1024px) {
             .hero-content {
                 grid-template-columns: 1fr;
-                gap: 60px;
+                gap: 48px;
             }
 
             .hero-visual {
-                display: none;
+                display: flex;
+                justify-content: center;
+                margin-top: 20px;
+            }
+
+            .book-stack-3d {
+                transform: scale(0.88);
             }
 
             .featured-banner {
@@ -2386,17 +2613,20 @@
             }
         }
 
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
+        @media (max-width: 600px) {
+            .book-stack-3d {
+                transform: scale(0.74);
+                margin: 0 auto;
             }
+        }
 
+        @media (max-width: 768px) {
             .nav-inner {
-                padding: 16px 20px;
+                padding: 14px 20px;
             }
 
             .hero {
-                padding: 100px 20px 60px;
+                padding: 96px 20px 60px;
             }
 
             .section,
@@ -2458,7 +2688,8 @@
             }
 
             .hero-title {
-                font-size: clamp(2rem, 10vw, 3rem);
+                font-size: clamp(2.2rem, 7.5vw, 3.25rem);
+                line-height: 1.08;
             }
 
             .hero-sub {
@@ -2654,20 +2885,6 @@
                 justify-content: center;
             }
 
-            .otp-body {
-                padding: 28px 20px;
-            }
-
-            .otp-box {
-                width: 44px;
-                height: 52px;
-                font-size: 1.2rem;
-            }
-
-            .otp-inputs {
-                gap: 8px;
-            }
-
             .trust-item i {
                 font-size: 1.1rem;
             }
@@ -2724,7 +2941,8 @@
             }
 
             .hero-title {
-                font-size: clamp(1.6rem, 11vw, 2.2rem);
+                font-size: clamp(1.75rem, 8.5vw, 2.35rem);
+                line-height: 1.1;
             }
 
             .hero-sub {
@@ -2923,24 +3141,6 @@
 
             .modal-desc {
                 font-size: 0.82rem;
-            }
-
-            .otp-body {
-                padding: 24px 16px;
-            }
-
-            .otp-box {
-                width: 38px;
-                height: 44px;
-                font-size: 1rem;
-            }
-
-            .otp-inputs {
-                gap: 6px;
-            }
-
-            .otp-icon {
-                font-size: 2rem;
             }
 
             footer {
@@ -3345,6 +3545,7 @@
         }
 
         @media (max-width: 768px) {
+
             .seo-grid-2,
             .tactics-ol,
             .faq-grid,
@@ -3366,11 +3567,66 @@
                 display: flex;
             }
         }
+
+        /* ── PRECISION FLUID CURSOR (Overdrive) ── */
+        @media (pointer: fine) {
+            .site-cursor {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                border: 1.5px solid rgba(201, 168, 76, 0.45);
+                background: rgba(201, 168, 76, 0.02);
+                pointer-events: none;
+                z-index: 99999;
+                transform: translate(-50%, -50%);
+                transition: width 0.3s cubic-bezier(.16, 1, .3, 1),
+                    height 0.3s cubic-bezier(.16, 1, .3, 1),
+                    border-color 0.25s ease,
+                    background-color 0.25s ease,
+                    box-shadow 0.25s ease,
+                    opacity 0.25s ease;
+                box-shadow: 0 0 14px rgba(201, 168, 76, 0.12);
+                opacity: 0;
+            }
+
+            .site-cursor-dot {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 5px;
+                height: 5px;
+                background: #C9A84C;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 100000;
+                transform: translate(-50%, -50%);
+                box-shadow: 0 0 6px rgba(201, 168, 76, 0.7);
+                opacity: 0;
+                transition: opacity 0.2s ease, transform 0.15s ease;
+            }
+
+            .site-cursor.hover {
+                width: 52px;
+                height: 52px;
+                border-color: rgba(180, 0, 0, 0.75);
+                background: rgba(138, 25, 25, 0.14);
+                box-shadow: 0 0 20px rgba(180, 0, 0, 0.4), inset 0 0 10px rgba(180, 0, 0, 0.2);
+            }
+
+            .site-cursor.active {
+                transform: translate(-50%, -50%) scale(0.8);
+                border-color: var(--red-500);
+                background: rgba(212, 0, 0, 0.25);
+            }
+        }
     </style>
 
     <!-- Structured Data (JSON-LD) for Search Engines & Generative AI Citations -->
     <!-- imgbb was: https://i.ibb.co/0pwr7mCk/dark-psychology-jonathan-mind.webp -->
-<script type="application/ld+json">
+    <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
@@ -3524,7 +3780,7 @@
               "name": "How do I download or access books from the library?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Simply browse the library grid, click on any title to view details, and click download or read online to verify access. Digital access is instant and free."
+                "text": "Browse the library, open any title, and choose Download Free. Downloads are unlocked through a short sponsor offer; access never requires payment or an email address."
               }
             },
             {
@@ -3563,51 +3819,27 @@
     <!-- CURTAIN PRELOADER -->
     <div class="preloader" id="preloader">
         <div class="preloader-inner">
-            <div class="preloader-logo"><i class="fas fa-book-skull"></i></div>
+            <div class="preloader-logo"><i class="fas fa-book-open"></i></div>
             <div class="preloader-bar-wrap">
                 <div class="preloader-bar"></div>
             </div>
-            <div class="preloader-text mono">[ <span id="preloader-percent">00</span>% ] Loading Mind Vault</div>
+            <div class="preloader-text mono">[ <span id="preloader-percent">00</span>% ] Opening Library Vault</div>
         </div>
     </div>
 
     <!-- HEADER -->
     <header id="header">
-        <!-- TICKER -->
-        <div class="ticker-bar">
-            <div class="ticker-track">
-                <span class="ticker-item">Dark Psychology <span>✦</span></span>
-                <span class="ticker-item">Mind Control <span>✦</span></span>
-                <span class="ticker-item">48 Laws of Power <span>✦</span></span>
-                <span class="ticker-item">Manipulation Mastery <span>✦</span></span>
-                <span class="ticker-item">Human Behavior <span>✦</span></span>
-                <span class="ticker-item">Influence & Persuasion <span>✦</span></span>
-                <span class="ticker-item">Cognitive Patterns <span>✦</span></span>
-                <span class="ticker-item">Emotional Intelligence <span>✦</span></span>
-                <span class="ticker-item">Dark Psychology <span>✦</span></span>
-                <span class="ticker-item">Mind Control <span>✦</span></span>
-                <span class="ticker-item">48 Laws of Power <span>✦</span></span>
-                <span class="ticker-item">Manipulation Mastery <span>✦</span></span>
-                <span class="ticker-item">Human Behavior <span>✦</span></span>
-                <span class="ticker-item">Influence & Persuasion <span>✦</span></span>
-                <span class="ticker-item">Cognitive Patterns <span>✦</span></span>
-                <span class="ticker-item">Emotional Intelligence <span>✦</span></span>
-            </div>
-        </div>
         <div class="nav-inner">
             <a href="#" class="logo">
-                <div class="logo-icon"><i class="fas fa-book-skull"></i></div>
-                <span class="logo-text">PsychoSculpt <em>BOOKS</em></span>
+                <div class="logo-icon"><i class="fas fa-book-open"></i></div>
+                <span class="logo-text">PsychoSculpt <span class="logo-tag">Archive</span></span>
             </a>
             <ul class="nav-links">
-                <li><a href="#shelf-3d">3D Shelf</a></li>
                 <li><a href="#books">Library</a></li>
+                <li><a href="#shelf-3d">3D Shelf</a></li>
                 <li><a href="#guide">Guide</a></li>
-                <li><a href="#compare">Compare</a></li>
                 <li><a href="#faq">FAQ</a></li>
-                <li><a href="#categories">Categories</a></li>
-                <li><a href="#contact">Request</a></li>
-                <li><a href="#contact" class="nav-cta">Get a Book</a></li>
+                <li><a href="#contact" class="nav-cta">Request a Book</a></li>
             </ul>
             <button class="hamburger" aria-label="Menu" onclick="toggleMobileMenu()">
                 <span></span><span></span><span></span>
@@ -3618,99 +3850,133 @@
     <!-- HERO -->
     <section class="hero">
         <div class="hero-bg"></div>
-        <div class="hero-grid"></div>
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
 
         <div class="hero-content">
-            <div>
-                <div class="hero-label">Curated Dark Psychology &amp; Behavioral Science Library</div>
+            <div class="hero-editorial">
+                <span class="hero-rule" aria-hidden="true"></span>
+                <div class="hero-label">Archival Collection // Cognitive Defense &amp; Behavioral Science</div>
                 <h1 class="hero-title serif">
                     Dark Psychology Books:
-                    <em>Master &amp; Defend</em>
-                    <strong>Against Manipulation.</strong>
+                    <em>Decode manipulation. Defend your mind.</em>
                 </h1>
-                <p class="hero-sub">PsychoSculpt curates essential dark psychology books and behavioral analysis guides that decode covert manipulation, persuasion techniques, and psychological influence—giving you the insight needed to recognize deceit and safeguard your mind. Free PDF and EPUB digital editions.</p>
+                <p class="hero-sub">PsychoSculpt curates definitive literature on covert manipulation, persuasion
+                    mechanics, and cognitive defense. Unabridged digital editions to help you recognize deception and
+                    safeguard your decisions.</p>
                 <div class="hero-actions">
                     <a href="#books" class="btn-primary">
                         <i class="fas fa-layer-group"></i> Browse Library
                     </a>
                     <a href="#contact" class="btn-ghost">
-                        <i class="fas fa-envelope"></i> Request a Book
+                        <i class="fas fa-envelope"></i> Request a Title
                     </a>
                 </div>
                 <div class="hero-stats">
                     <div class="stat-item">
-                        <span class="stat-num">50+</span>
-                        <span class="stat-label">Books</span>
+                        <span class="stat-num">21</span>
+                        <span class="stat-label">Volumes</span>
                     </div>
                     <div class="stat-divider"></div>
                     <div class="stat-item">
-                        <span class="stat-num">12K+</span>
-                        <span class="stat-label">Downloads</span>
+                        <span class="stat-num">08</span>
+                        <span class="stat-label">Subjects</span>
                     </div>
                     <div class="stat-divider"></div>
                     <div class="stat-item">
                         <span class="stat-num">Free</span>
-                        <span class="stat-label">Always</span>
+                        <span class="stat-label">Public Access</span>
                     </div>
                 </div>
             </div>
 
             <div class="hero-visual">
-                <div class="book-stack-3d">
-                    <!-- Book 1 (Back) -->
-                    <div class="book-3d stack-card-3d">
-                        <div class="book-3d-inner">
-                            <div class="book-3d-front">
-                                <img src="https://i.postimg.cc/13k1qkJ6/power-robert-green.jpg" alt="The 48 Laws of Power by Robert Greene - Influence Book Cover" width="220" height="330"> <!-- imgbb was: https://i.ibb.co/TxpCDXP8/power-robert-green.jpg -->
-                                <div class="book-3d-front-inner"></div>
+                <div class="book-stack-3d" id="heroBookStack">
+                    <!-- Book 1 (Back) - The 48 Laws of Power by Robert Greene -->
+                    <a href="#books" class="book-3d-shelf-item" data-index="0"
+                        aria-label="The 48 Laws of Power by Robert Greene">
+                        <div class="book-3d-box">
+                            <div class="book-face book-cover-front">
+                                <img src="https://i.postimg.cc/13k1qkJ6/power-robert-green.jpg"
+                                    alt="The 48 Laws of Power by Robert Greene" width="275" height="410"
+                                    loading="eager">
+                                <div class="book-cover-sheen"></div>
                             </div>
-                            <div class="book-3d-spine"></div>
-                            <div class="book-3d-pages-right"></div>
-                            <div class="book-3d-pages-top"></div>
-                            <div class="book-3d-pages-bottom"></div>
-                            <div class="book-3d-back"></div>
-                        </div>
-                    </div>
-                    <!-- Book 2 (Middle) -->
-                    <div class="book-3d stack-card-3d">
-                        <div class="book-3d-inner">
-                            <div class="book-3d-front">
-                                <img src="https://i.postimg.cc/NMSBr0V3/dark-psycho-manipulation-wiliam-coper.png" alt="Dark Psychology and Manipulation Book Cover" width="220" height="330"> <!-- imgbb was: https://i.ibb.co/tTVLQH71/3.jpg -->
-                                <div class="book-3d-front-inner"></div>
+                            <div class="book-face book-spine"
+                                style="--sp-bg: #1c140d; --sp-fg: #f7f3ea; --sp-accent: #C9A84C;">
+                                <div class="spine-inner">
+                                    <span class="sp-author">R. GREENE</span>
+                                    <span class="sp-title-wrap"><span class="sp-title">48 LAWS OF POWER</span></span>
+                                    <span class="sp-mark"></span>
+                                </div>
                             </div>
-                            <div class="book-3d-spine"></div>
-                            <div class="book-3d-pages-right"></div>
-                            <div class="book-3d-pages-top"></div>
-                            <div class="book-3d-pages-bottom"></div>
-                            <div class="book-3d-back"></div>
+                            <div class="book-face book-pages-right"></div>
+                            <div class="book-face book-pages-top"></div>
+                            <div class="book-face book-pages-bottom"></div>
+                            <div class="book-face book-cover-back"></div>
                         </div>
-                    </div>
-                    <!-- Book 3 (Front - LCP Candidate) -->
-                    <div class="book-3d stack-card-3d">
-                        <div class="book-3d-inner">
-                            <div class="book-3d-front">
-                                <img src="https://i.postimg.cc/2SsNZs22/dark-psychology-jonathan-mind.webp" alt="Dark Psychology by Jonathan Mind - Cover Edition" width="220" height="330" fetchpriority="high"> <!-- imgbb was: https://i.ibb.co/0pwr7mCk/dark-psychology-jonathan-mind.webp -->
-                                <div class="book-3d-front-inner"></div>
+                    </a>
+
+                    <!-- Book 2 (Middle) - Dark Psychology and Manipulation by William Cooper -->
+                    <a href="#books" class="book-3d-shelf-item" data-index="1"
+                        aria-label="Dark Psychology and Manipulation by William Cooper">
+                        <div class="book-3d-box">
+                            <div class="book-face book-cover-front">
+                                <img src="https://i.postimg.cc/NMSBr0V3/dark-psycho-manipulation-wiliam-coper.png"
+                                    alt="Dark Psychology and Manipulation by William Cooper" width="275" height="410"
+                                    loading="eager">
+                                <div class="book-cover-sheen"></div>
                             </div>
-                            <div class="book-3d-spine"></div>
-                            <div class="book-3d-pages-right"></div>
-                            <div class="book-3d-pages-top"></div>
-                            <div class="book-3d-pages-bottom"></div>
-                            <div class="book-3d-back"></div>
+                            <div class="book-face book-spine"
+                                style="--sp-bg: #16293b; --sp-fg: #f7f3ea; --sp-accent: #ce0a1a;">
+                                <div class="spine-inner">
+                                    <span class="sp-author">W. COOPER</span>
+                                    <span class="sp-title-wrap"><span class="sp-title">DARK PSYCHOLOGY</span></span>
+                                    <span class="sp-mark"></span>
+                                </div>
+                            </div>
+                            <div class="book-face book-pages-right"></div>
+                            <div class="book-face book-pages-top"></div>
+                            <div class="book-face book-pages-bottom"></div>
+                            <div class="book-face book-cover-back"></div>
                         </div>
-                    </div>
+                    </a>
+
+                    <!-- Book 3 (Front - LCP Candidate) - Dark Psychology by Jonathan Mind -->
+                    <a href="#books" class="book-3d-shelf-item" data-index="2"
+                        aria-label="Dark Psychology by Jonathan Mind">
+                        <div class="book-3d-box">
+                            <div class="book-face book-cover-front">
+                                <img src="https://i.postimg.cc/2SsNZs22/dark-psychology-jonathan-mind.webp"
+                                    alt="Dark Psychology by Jonathan Mind" width="275" height="410"
+                                    fetchpriority="high">
+                                <div class="book-cover-sheen"></div>
+                            </div>
+                            <div class="book-face book-spine"
+                                style="--sp-bg: #371b2c; --sp-fg: #f7f3ea; --sp-accent: #f00409;">
+                                <div class="spine-inner">
+                                    <span class="sp-author">J. MIND</span>
+                                    <span class="sp-title-wrap"><span class="sp-title">DARK PSYCHOLOGY</span></span>
+                                    <span class="sp-mark"></span>
+                                </div>
+                            </div>
+                            <div class="book-face book-pages-right"></div>
+                            <div class="book-face book-pages-top"></div>
+                            <div class="book-face book-pages-bottom"></div>
+                            <div class="book-face book-cover-back"></div>
+                        </div>
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- 3D INTERACTIVE BOOKSHELF SHOWCASE -->
-    <section class="section-3d-shelf reveal" id="shelf-3d" style="width: 100%; position: relative; background: #060606; padding: 0; margin: 0;">
-        <div style="position: relative; width: 100%; height: clamp(660px, 80vh, 850px); background: #060606; overflow: hidden;">
-            <iframe src="mynewsite/index.html" style="width: 100%; height: 100%; border: none; display: block; background: #060606;" loading="lazy" title="Dark Psychology 3D Shelf"></iframe>
+    <section class="section-3d-shelf reveal" id="shelf-3d"
+        style="width: 100%; position: relative; background: #060606; padding: 0; margin: 0;">
+        <div
+            style="position: relative; width: 100%; height: clamp(660px, 80vh, 850px); background: #060606; overflow: hidden;">
+            <iframe src="slides/index.html"
+                style="width: 100%; height: 100%; border: none; display: block; background: #060606;" loading="lazy"
+                title="Dark Psychology 3D Shelf"></iframe>
         </div>
     </section>
 
@@ -3743,7 +4009,10 @@
                 <div class="book-3d featured-book-3d">
                     <div class="book-3d-inner">
                         <div class="book-3d-front">
-                            <img src="https://i.postimg.cc/2SsNZs22/dark-psychology-jonathan-mind.webp" alt="Dark Psychology by Jonathan Mind - Editor's Pick Cover Edition" width="260" height="390" loading="lazy" decoding="async"> <!-- imgbb was: https://i.ibb.co/0pwr7mCk/dark-psychology-jonathan-mind.webp -->
+                            <img src="https://i.postimg.cc/2SsNZs22/dark-psychology-jonathan-mind.webp"
+                                alt="Dark Psychology by Jonathan Mind - Editor's Pick Cover Edition" width="260"
+                                height="390" loading="lazy" decoding="async">
+                            <!-- imgbb was: https://i.ibb.co/0pwr7mCk/dark-psychology-jonathan-mind.webp -->
                             <div class="book-3d-front-inner"></div>
                         </div>
                         <div class="book-3d-spine"></div>
@@ -3764,7 +4033,7 @@
                     shaping human decisions.</div>
             </div>
             <div class="featured-actions">
-                <button onclick="openOTPModal('book_featured', 'Dark Psychology by Jonathan Mind')" class="btn-primary">
+                <button onclick="_GK()" class="btn-primary">
                     <i class="fas fa-download"></i> Download PDF
                 </button>
                 <a href="#contact" class="btn-ghost" style="justify-content:center;">
@@ -3821,7 +4090,8 @@
                     <span class="book-badge gold">★ Top Pick</span>
                     <div class="book-img-wrap">
                         <img src="https://i.postimg.cc/2SsNZs22/dark-psychology-jonathan-mind.webp"
-                            alt="Dark Psychology by Jonathan Mind"> <!-- imgbb was: https://i.ibb.co/0pwr7mCk/dark-psychology-jonathan-mind.webp -->
+                            alt="Dark Psychology by Jonathan Mind">
+                        <!-- imgbb was: https://i.ibb.co/0pwr7mCk/dark-psychology-jonathan-mind.webp -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -3835,23 +4105,24 @@
                             <span class="rating-count">(3.9 · 1.2k ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;"
-                                onclick="openOTPModal('book_1', 'Manipulation Techniques')"><i
-                                    class="fas fa-book-open"></i> Read Online</button>
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Book 2 -->
                 <div class="book-card reveal" data-title="Read People Like a Book by Patrick King" data-tags="behavior"
-                    data-img="https://i.postimg.cc/NMSBr0St/read-people-like-a-book.png" data-author="Patrick King" data-category="Human Behavior"
-                    data-rating="★★★☆☆" data-ratingcount="3.4 · 6,500 ratings (Goodreads)"
+                    data-img="https://i.postimg.cc/NMSBr0St/read-people-like-a-book.png" data-author="Patrick King"
+                    data-category="Human Behavior" data-rating="★★★☆☆"
+                    data-ratingcount="3.4 · 6,500 ratings (Goodreads)"
                     data-desc="An incisive breakdown of how to decode body language, micro-expressions, verbal patterns, and behavioral cues to understand what people are truly thinking and feeling. Patrick King turns the science of human behavior into a practical, everyday skill that transforms how you read every room you enter."
                     data-formats="PDF · EPUB" data-taglist="Human Behavior · Body Language · Psychology"
                     onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/vxtd6yF1/1.jpg -->
                     <span class="book-badge new">New</span>
                     <div class="book-img-wrap">
-                        <img src="https://i.postimg.cc/NMSBr0St/read-people-like-a-book.png" alt="Read People Like a Book"> <!-- imgbb was: https://i.ibb.co/vxtd6yF1/1.jpg -->
+                        <img src="https://i.postimg.cc/NMSBr0St/read-people-like-a-book.png"
+                            alt="Read People Like a Book"> <!-- imgbb was: https://i.ibb.co/vxtd6yF1/1.jpg -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -3866,21 +4137,22 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Book 3 -->
                 <div class="book-card reveal" data-title="The Laws of Human Nature" data-tags="behavior"
-                    data-img="https://i.postimg.cc/HxRd7LR1/laws-of-human-nature.png" data-author="Robert Greene" data-category="Human Nature"
-                    data-rating="★★★★☆" data-ratingcount="4.34 · 30k+ ratings (Goodreads)"
+                    data-img="https://i.postimg.cc/HxRd7LR1/laws-of-human-nature.png" data-author="Robert Greene"
+                    data-category="Human Nature" data-rating="★★★★☆" data-ratingcount="4.34 · 30k+ ratings (Goodreads)"
                     data-desc="Robert Greene's magnum opus on human nature. Drawing from the lives of historical figures, this book reveals the 18 fundamental laws governing human behavior — from envy and conformity to narcissism and denial. Master these laws and you master the most complex force in your world: other people."
                     data-formats="PDF · EPUB · MOBI" data-taglist="Human Nature · Power · Self-Mastery"
                     onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/B2CN6Js6/2.jpg -->
                     <div class="book-img-wrap">
                         <img src="https://i.postimg.cc/htkRdkpC/the-laws-of-human-nature.jpg"
-                            alt="The Laws of Human Nature"> <!-- imgbb was: https://i.ibb.co/DHdLw71H/the-laws-of-human-nature.jpg -->
+                            alt="The Laws of Human Nature">
+                        <!-- imgbb was: https://i.ibb.co/DHdLw71H/the-laws-of-human-nature.jpg -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -3895,21 +4167,23 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Book 4 -->
                 <div class="book-card reveal" data-title="Dark Psychology and Manipulation"
-                    data-tags="dark-psy influence" data-img="https://i.postimg.cc/NMSBr0V3/dark-psycho-manipulation-wiliam-coper.png"
+                    data-tags="dark-psy influence"
+                    data-img="https://i.postimg.cc/NMSBr0V3/dark-psycho-manipulation-wiliam-coper.png"
                     data-author="Various Authors" data-category="Dark Psychology" data-rating="★★★☆☆"
                     data-ratingcount="3.5 · 800 ratings (Goodreads)"
                     data-desc="A comprehensive anthology exploring the darkest corners of psychological influence. This collection covers gaslighting, emotional manipulation, covert narcissism, and social engineering. Essential reading for anyone wanting to recognize and defend against psychological tactics used in everyday relationships and power dynamics."
                     data-formats="PDF · EPUB" data-taglist="Dark Psychology · Manipulation · Gaslighting"
                     onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/tTVLQH71/3.jpg -->
                     <div class="book-img-wrap">
-                        <img src="https://i.postimg.cc/NMSBr0V3/dark-psycho-manipulation-wiliam-coper.png" alt="Dark Psychology and Manipulation"> <!-- imgbb was: https://i.ibb.co/tTVLQH71/3.jpg -->
+                        <img src="https://i.postimg.cc/NMSBr0V3/dark-psycho-manipulation-wiliam-coper.png"
+                            alt="Dark Psychology and Manipulation"> <!-- imgbb was: https://i.ibb.co/tTVLQH71/3.jpg -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -3924,21 +4198,23 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Book 5 -->
                 <div class="book-card reveal" data-title="Dark Psychology Manipulation and Mind Games"
-                    data-tags="dark-psy influence" data-img="https://i.postimg.cc/wvZgsBZK/dark-psycho-mind-games-adam-tomlers.png"
+                    data-tags="dark-psy influence"
+                    data-img="https://i.postimg.cc/wvZgsBZK/dark-psycho-mind-games-adam-tomlers.png"
                     data-author="Various Authors" data-category="Mind Games" data-rating="★★★★☆"
                     data-ratingcount="3.6 · 500 ratings (Goodreads)"
                     data-desc="A deep dive into the psychology of mind games — from subtle social power plays to full-scale psychological warfare. This anthology blends theoretical frameworks with real-world case studies, teaching you to identify manipulative patterns, protect your mental sovereignty, and understand the hidden games being played around you."
                     data-formats="PDF · EPUB" data-taglist="Mind Games · Manipulation · Covert Influence"
                     onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/4R1qtD2T/4.jpg -->
                     <div class="book-img-wrap">
-                        <img src="https://i.postimg.cc/wvZgsBZK/dark-psycho-mind-games-adam-tomlers.png" alt="Mind Games"> <!-- imgbb was: https://i.ibb.co/4R1qtD2T/4.jpg -->
+                        <img src="https://i.postimg.cc/wvZgsBZK/dark-psycho-mind-games-adam-tomlers.png"
+                            alt="Mind Games"> <!-- imgbb was: https://i.ibb.co/4R1qtD2T/4.jpg -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -3953,7 +4229,7 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
@@ -3968,7 +4244,8 @@
                     onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/N6Dw1jQ7/5.jpg -->
                     <span class="book-badge">Classic</span>
                     <div class="book-img-wrap">
-                        <img src="https://i.postimg.cc/13k1qkJ6/power-robert-green.jpg" alt="The 48 Laws of Power"> <!-- imgbb was: https://i.ibb.co/TxpCDXP8/power-robert-green.jpg -->
+                        <img src="https://i.postimg.cc/13k1qkJ6/power-robert-green.jpg" alt="The 48 Laws of Power">
+                        <!-- imgbb was: https://i.ibb.co/TxpCDXP8/power-robert-green.jpg -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -3983,7 +4260,7 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
@@ -3997,7 +4274,8 @@
                     onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/23D1F6ty/seduction.png -->
                     <span class="book-badge new">New</span>
                     <div class="book-img-wrap">
-                        <img src="https://i.postimg.cc/wjyd3qcF/seduction.png" alt="The Art of Seduction"> <!-- imgbb was: https://i.ibb.co/23D1F6ty/seduction.png -->
+                        <img src="https://i.postimg.cc/wjyd3qcF/seduction.png" alt="The Art of Seduction">
+                        <!-- imgbb was: https://i.ibb.co/23D1F6ty/seduction.png -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -4012,15 +4290,16 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Book 8 -->
                 <div class="book-card reveal" data-title="The Crowd: A Study of the Popular Mind"
-                    data-tags="psychology sociology history" data-img="https://i.postimg.cc/JzfCkfPx/LEBON-THECROWD.webp"
-                    data-author="Gustave Le Bon" data-category="Behavioral Science" data-rating="★★★★☆"
+                    data-tags="psychology sociology history"
+                    data-img="https://i.postimg.cc/JzfCkfPx/LEBON-THECROWD.webp" data-author="Gustave Le Bon"
+                    data-category="Behavioral Science" data-rating="★★★★☆"
                     data-ratingcount="3.80 · 23k+ ratings (Goodreads)"
                     data-desc="First published in 1895, this foundational text explores the irrational nature of group behavior and crowd psychology. Le Bon analyzes how crowds differ from individuals, how leaders influence masses, and the collective sentiments of mobs, juries, and assemblies."
                     data-formats="PDF · EPUB" data-taglist="Psychology · Sociology · History"
@@ -4028,7 +4307,8 @@
                     <span class="book-badge">Classic</span>
                     <div class="book-img-wrap">
                         <img src="https://i.postimg.cc/JzfCkfPx/LEBON-THECROWD.webp"
-                            alt="The Crowd: A Study of the Popular Mind"> <!-- imgbb was: https://i.ibb.co/YB7kVMXT/LEBON-THECROWD.webp -->
+                            alt="The Crowd: A Study of the Popular Mind">
+                        <!-- imgbb was: https://i.ibb.co/YB7kVMXT/LEBON-THECROWD.webp -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -4043,7 +4323,7 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
@@ -4058,7 +4338,8 @@
                     onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/wFttX7cr/the-rape-of-mind.png -->
 
                     <div class="book-img-wrap">
-                        <img src="https://i.postimg.cc/GhpRwJ44/the-rape-of-mind.png" alt="The Rape of the Mind"> <!-- imgbb was: https://i.ibb.co/wFttX7cr/the-rape-of-mind.png -->
+                        <img src="https://i.postimg.cc/GhpRwJ44/the-rape-of-mind.png" alt="The Rape of the Mind">
+                        <!-- imgbb was: https://i.ibb.co/wFttX7cr/the-rape-of-mind.png -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -4073,7 +4354,7 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
@@ -4086,11 +4367,13 @@
                     data-ratingcount="3.88 · 500+ ratings (Goodreads)"
                     data-desc="A concise overview of the Dark Triad traits—Narcissism, Machiavellianism, and Psychopathy—and how they are expressed in everyday life. Discover their evolutionary origins, impact on society, and how to spot these traits in the people around you."
                     data-formats="PDF" data-taglist="Personality · Psychology · Dark Triad"
-                    onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/sdrcPZYG/the-dark-triaf-of-personalty.png -->
+                    onclick="openBookModal(this)">
+                    <!-- imgbb was: https://i.ibb.co/sdrcPZYG/the-dark-triaf-of-personalty.png -->
 
                     <div class="book-img-wrap">
                         <img src="https://i.postimg.cc/T20x4H35/the-dark-triaf-of-personalty.png"
-                            alt="The Dark Triad of Personality"> <!-- imgbb was: https://i.ibb.co/sdrcPZYG/the-dark-triaf-of-personalty.png -->
+                            alt="The Dark Triad of Personality">
+                        <!-- imgbb was: https://i.ibb.co/sdrcPZYG/the-dark-triaf-of-personalty.png -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -4105,7 +4388,7 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
@@ -4113,15 +4396,18 @@
                 <!-- Book 11 -->
                 <div class="book-card reveal" data-title="Get Anyone to Do Anything"
                     data-tags="influence psychology communication"
-                    data-img="https://i.postimg.cc/8z2g62tw/Get-Anyone-To-Do-Anything.jpg" data-author="David J. Lieberman"
-                    data-category="Persuasion" data-rating="★★★★☆" data-ratingcount="3.78 · 2k+ ratings (Goodreads)"
+                    data-img="https://i.postimg.cc/8z2g62tw/Get-Anyone-To-Do-Anything.jpg"
+                    data-author="David J. Lieberman" data-category="Persuasion" data-rating="★★★★☆"
+                    data-ratingcount="3.78 · 2k+ ratings (Goodreads)"
                     data-desc="Grounded in human psychology, this book provides step-by-step techniques to gain an advantage in interpersonal situations. Learn how to get someone to change their mind, return a phone call, confide in you, and effectively stop verbal abuse."
                     data-formats="PDF" data-taglist="Influence · Psychology · Communication"
-                    onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/T3MXHRb/Get-Anyone-To-Do-Anything.jpg -->
+                    onclick="openBookModal(this)">
+                    <!-- imgbb was: https://i.ibb.co/T3MXHRb/Get-Anyone-To-Do-Anything.jpg -->
                     <span class="book-badge">Bestseller</span>
                     <div class="book-img-wrap">
                         <img src="https://i.postimg.cc/8z2g62tw/Get-Anyone-To-Do-Anything.jpg"
-                            alt="Get Anyone to Do Anything"> <!-- imgbb was: https://i.ibb.co/T3MXHRb/Get-Anyone-To-Do-Anything.jpg -->
+                            alt="Get Anyone to Do Anything">
+                        <!-- imgbb was: https://i.ibb.co/T3MXHRb/Get-Anyone-To-Do-Anything.jpg -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -4136,23 +4422,24 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Book 12 -->
                 <div class="book-card reveal" data-title="The Art of Psychological Warfare"
-                    data-tags="warfare defense manipulation" data-img="https://i.postimg.cc/vZgdDYLh/the-art-warefare.png"
-                    data-author="Christopher Kingler" data-category="Mind Games" data-rating="★★★☆☆"
-                    data-ratingcount="3.41 · 44 ratings (Goodreads)"
+                    data-tags="warfare defense manipulation"
+                    data-img="https://i.postimg.cc/vZgdDYLh/the-art-warefare.png" data-author="Christopher Kingler"
+                    data-category="Mind Games" data-rating="★★★☆☆" data-ratingcount="3.41 · 44 ratings (Goodreads)"
                     data-desc="An introductory guide to psychological warfare, influence, deception, and defense against manipulation. Learn how to identify and protect yourself against unethical behaviors and the subtle tactics manipulators use to gain control."
-                    data-formats="PDF" data-taglist="Warfare · Defense · Manipulation"
-                    onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/nNz99TvR/the-art-warefare.png -->
+                    data-formats="PDF" data-taglist="Warfare · Defense · Manipulation" onclick="openBookModal(this)">
+                    <!-- imgbb was: https://i.ibb.co/nNz99TvR/the-art-warefare.png -->
 
                     <div class="book-img-wrap">
                         <img src="https://i.postimg.cc/vZgdDYLh/the-art-warefare.png"
-                            alt="The Art of Psychological Warfare"> <!-- imgbb was: https://i.ibb.co/nNz99TvR/the-art-warefare.png -->
+                            alt="The Art of Psychological Warfare">
+                        <!-- imgbb was: https://i.ibb.co/nNz99TvR/the-art-warefare.png -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -4167,7 +4454,7 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
@@ -4180,11 +4467,13 @@
                     data-ratingcount="3.00 · 35 ratings (Goodreads)"
                     data-desc="A compilation covering Dark Psychology, reading people, and psychological warfare. This guide aims to provide techniques for analyzing personality types, understanding non-verbal communication, and applying psychological strategies."
                     data-formats="EPUB" data-taglist="Analysis · Dark Psychology · Non-Verbal"
-                    onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/SwCwtZwd/dark-psychology-christofer-kringler.png -->
+                    onclick="openBookModal(this)">
+                    <!-- imgbb was: https://i.ibb.co/SwCwtZwd/dark-psychology-christofer-kringler.png -->
 
                     <div class="book-img-wrap">
                         <img src="https://i.postimg.cc/1RBSjY3p/dark-psychology-christofer-kringler.png"
-                            alt="How to Analyze People with Dark Psychology"> <!-- imgbb was: https://i.ibb.co/SwCwtZwd/dark-psychology-christofer-kringler.png -->
+                            alt="How to Analyze People with Dark Psychology">
+                        <!-- imgbb was: https://i.ibb.co/SwCwtZwd/dark-psychology-christofer-kringler.png -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -4199,7 +4488,7 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
@@ -4211,11 +4500,13 @@
                     data-category="Mind Control" data-rating="★★★☆☆" data-ratingcount="3.50 · 100+ ratings (Goodreads)"
                     data-desc="A foundational guide to understanding the dark triad, hypnosis, persuasion, and influence. Discover how to identify manipulators and learn basic defensive strategies to protect your mental autonomy from covert control."
                     data-formats="EPUB" data-taglist="Mind Control · Dark Triad · Hypnosis"
-                    onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/C39KGGvT/norton-ravin-dark-psychology.png -->
+                    onclick="openBookModal(this)">
+                    <!-- imgbb was: https://i.ibb.co/C39KGGvT/norton-ravin-dark-psychology.png -->
 
                     <div class="book-img-wrap">
                         <img src="https://i.postimg.cc/mZj456gH/norton-ravin-dark-psychology.png"
-                            alt="Dark Psychology: Mind Control and Manipulation"> <!-- imgbb was: https://i.ibb.co/C39KGGvT/norton-ravin-dark-psychology.png -->
+                            alt="Dark Psychology: Mind Control and Manipulation">
+                        <!-- imgbb was: https://i.ibb.co/C39KGGvT/norton-ravin-dark-psychology.png -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -4230,7 +4521,7 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
@@ -4242,11 +4533,13 @@
                     data-category="Dark Psychology" data-rating="★★★☆☆" data-ratingcount="3.53 · 15 ratings (Goodreads)"
                     data-desc="A practical exploration of emotional manipulation, persuasion, and dark psychology. This guide provides actionable insights for recognizing the signs of covert influence in both personal and professional environments."
                     data-formats="EPUB" data-taglist="Practical · Manipulation · Influence"
-                    onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/KpDKx494/dark-psycho-joe-coper.png -->
+                    onclick="openBookModal(this)">
+                    <!-- imgbb was: https://i.ibb.co/KpDKx494/dark-psycho-joe-coper.png -->
 
                     <div class="book-img-wrap">
                         <img src="https://i.postimg.cc/wTBz8c1s/dark-psycho-joe-coper.png"
-                            alt="Dark Psychology: The Only Practical Guide"> <!-- imgbb was: https://i.ibb.co/KpDKx494/dark-psycho-joe-coper.png -->
+                            alt="Dark Psychology: The Only Practical Guide">
+                        <!-- imgbb was: https://i.ibb.co/KpDKx494/dark-psycho-joe-coper.png -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -4261,7 +4554,7 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
@@ -4274,10 +4567,13 @@
                     data-ratingcount="3.40 · 50+ ratings (Goodreads)"
                     data-desc="The advanced secrets of psychological warfare, Dark NLP, super manipulation, stealth persuasion, and cognitive behavioral therapy. Delve into the complex mechanisms behind advanced human psychological control."
                     data-formats="EPUB" data-taglist="Advanced · Dark NLP · Stealth Persuasion"
-                    onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/yBF1BW6j/dark-psychology-machel-pace.jpg -->
+                    onclick="openBookModal(this)">
+                    <!-- imgbb was: https://i.ibb.co/yBF1BW6j/dark-psychology-machel-pace.jpg -->
                     <span class="book-badge">Advanced</span>
                     <div class="book-img-wrap">
-                        <img src="https://i.postimg.cc/Nj3vH3pn/dark-psychology-machel-pace.jpg" alt="Dark Psychology 202"> <!-- imgbb was: https://i.ibb.co/yBF1BW6j/dark-psychology-machel-pace.jpg -->
+                        <img src="https://i.postimg.cc/Nj3vH3pn/dark-psychology-machel-pace.jpg"
+                            alt="Dark Psychology 202">
+                        <!-- imgbb was: https://i.ibb.co/yBF1BW6j/dark-psychology-machel-pace.jpg -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -4292,7 +4588,7 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
@@ -4300,15 +4596,17 @@
                 <!-- Book 17 -->
                 <div class="book-card reveal" data-title="Dark Psychology and Manipulation Bible"
                     data-tags="bible compendium manipulation"
-                    data-img="https://i.postimg.cc/rwB2rBQb/Dark-psychology-manipulation-bible.jpg" data-author="Tod Brown"
-                    data-category="Dark Psychology" data-rating="★★★★☆" data-ratingcount="3.58 · 36 ratings (Goodreads)"
+                    data-img="https://i.postimg.cc/rwB2rBQb/Dark-psychology-manipulation-bible.jpg"
+                    data-author="Tod Brown" data-category="Dark Psychology" data-rating="★★★★☆"
+                    data-ratingcount="3.58 · 36 ratings (Goodreads)"
                     data-desc="A massive compendium covering multiple facets of dark psychology, from reading body language and NLP to recognizing toxic behavior. A comprehensive toolkit for understanding the darker aspects of human nature."
-                    data-formats="EPUB" data-taglist="Bible · Compendium · Manipulation"
-                    onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/1YtXfWKR/Dark-psychology-manipulation-bible.jpg -->
+                    data-formats="EPUB" data-taglist="Bible · Compendium · Manipulation" onclick="openBookModal(this)">
+                    <!-- imgbb was: https://i.ibb.co/1YtXfWKR/Dark-psychology-manipulation-bible.jpg -->
                     <span class="book-badge">Collection</span>
                     <div class="book-img-wrap">
                         <img src="https://i.postimg.cc/rwB2rBQb/Dark-psychology-manipulation-bible.jpg"
-                            alt="Dark Psychology and Manipulation Bible"> <!-- imgbb was: https://i.ibb.co/1YtXfWKR/Dark-psychology-manipulation-bible.jpg -->
+                            alt="Dark Psychology and Manipulation Bible">
+                        <!-- imgbb was: https://i.ibb.co/1YtXfWKR/Dark-psychology-manipulation-bible.jpg -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -4323,7 +4621,7 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
@@ -4338,7 +4636,8 @@
                     onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/8nnzygM3/gaslighting.png -->
                     <span class="book-badge">Essential</span>
                     <div class="book-img-wrap">
-                        <img src="https://i.postimg.cc/9QRjzmtC/gaslighting.png" alt="Gaslighting - 4 Books in 1"> <!-- imgbb was: https://i.ibb.co/8nnzygM3/gaslighting.png -->
+                        <img src="https://i.postimg.cc/9QRjzmtC/gaslighting.png" alt="Gaslighting - 4 Books in 1">
+                        <!-- imgbb was: https://i.ibb.co/8nnzygM3/gaslighting.png -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -4353,7 +4652,7 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
@@ -4363,11 +4662,13 @@
                     data-img="https://i.postimg.cc/VLH8YrM8/maniplilation-technique.png" data-author="David Cliff Moore"
                     data-category="Persuasion" data-rating="★★★★☆" data-ratingcount="3.90 · 400+ ratings (Goodreads)"
                     data-desc="Discover how to understand and influence people using mind control, subliminal persuasion, self-discipline, NLP, and body language. Features 101 tips, tricks, and dark psychology secrets."
-                    data-formats="PDF" data-taglist="Techniques · Subliminal · NLP"
-                    onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/YFkzk99v/maniplilation-technique.png -->
+                    data-formats="PDF" data-taglist="Techniques · Subliminal · NLP" onclick="openBookModal(this)">
+                    <!-- imgbb was: https://i.ibb.co/YFkzk99v/maniplilation-technique.png -->
 
                     <div class="book-img-wrap">
-                        <img src="https://i.postimg.cc/VLH8YrM8/maniplilation-technique.png" alt="Manipulation Techniques"> <!-- imgbb was: https://i.ibb.co/YFkzk99v/maniplilation-technique.png -->
+                        <img src="https://i.postimg.cc/VLH8YrM8/maniplilation-technique.png"
+                            alt="Manipulation Techniques">
+                        <!-- imgbb was: https://i.ibb.co/YFkzk99v/maniplilation-technique.png -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -4382,7 +4683,7 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
@@ -4395,11 +4696,13 @@
                     data-ratingcount="3.80 · 200+ ratings (Goodreads)"
                     data-desc="The ultimate guide to analyzing people. Master the art of reading micro-expressions, understanding non-verbal cues, and deploying persuasion techniques to effectively navigate social dynamics."
                     data-formats="PDF" data-taglist="Body Language · Persuasion · Analysis"
-                    onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/R4ZbntFb/reading-body-language.png -->
+                    onclick="openBookModal(this)">
+                    <!-- imgbb was: https://i.ibb.co/R4ZbntFb/reading-body-language.png -->
 
                     <div class="book-img-wrap">
                         <img src="https://i.postimg.cc/8PCGQB7n/reading-body-language.png"
-                            alt="Reading Body Language & Persuasion Techniques"> <!-- imgbb was: https://i.ibb.co/R4ZbntFb/reading-body-language.png -->
+                            alt="Reading Body Language & Persuasion Techniques">
+                        <!-- imgbb was: https://i.ibb.co/R4ZbntFb/reading-body-language.png -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -4414,7 +4717,7 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
@@ -4427,11 +4730,13 @@
                     data-ratingcount="3.70 · 1.8k ratings (Goodreads)"
                     data-desc="A guide to influencing people with human psychology. Learn how to decode the hidden intentions of others, protect yourself against emotional predators, and utilize psychological principles to your advantage."
                     data-formats="PDF" data-taglist="Secrets · Human Psychology · Influence"
-                    onclick="openBookModal(this)"> <!-- imgbb was: https://i.ibb.co/bRsP8NcY/dark-psycho-secret-and-manipulatipn.png -->
+                    onclick="openBookModal(this)">
+                    <!-- imgbb was: https://i.ibb.co/bRsP8NcY/dark-psycho-secret-and-manipulatipn.png -->
 
                     <div class="book-img-wrap">
                         <img src="https://i.postimg.cc/6p2NTWLB/dark-psycho-secret-and-manipulatipn.png"
-                            alt="Dark Psychology Secrets and Manipulation"> <!-- imgbb was: https://i.ibb.co/bRsP8NcY/dark-psycho-secret-and-manipulatipn.png -->
+                            alt="Dark Psychology Secrets and Manipulation">
+                        <!-- imgbb was: https://i.ibb.co/bRsP8NcY/dark-psycho-secret-and-manipulatipn.png -->
                         <div class="book-overlay">
                             <button class="overlay-btn">Quick Download</button>
                         </div>
@@ -4446,7 +4751,7 @@
                         </div>
                         <div class="btn-row">
                             <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
-                                    class="fas fa-book-open"></i> Verify and Download</button>
+                                    class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
                 </div>
@@ -4463,35 +4768,53 @@
             </div>
         </div>
         <div class="categories-grid">
-            <a href="#books" class="cat-card reveal" onclick="event.preventDefault(); applyFilter('dark-psy')">
+            <a href="#books" class="cat-card reveal"
+                onclick="event.preventDefault(); applyCategoryFilter('Dark Psychology')">
                 <span class="cat-icon"><i class="fas fa-brain"></i></span>
                 <div class="cat-name">Dark Psychology</div>
-                <div class="cat-count">12 titles</div>
-            </a>
-            <a href="#books" class="cat-card reveal" onclick="event.preventDefault(); applyFilter('dark-psy')">
-                <span class="cat-icon"><i class="fas fa-eye"></i></span>
-                <div class="cat-name">Mind Control</div>
-                <div class="cat-count">8 titles</div>
-            </a>
-            <a href="#books" class="cat-card reveal" onclick="event.preventDefault(); applyFilter('power')">
-                <span class="cat-icon"><i class="fas fa-chess-knight"></i></span>
-                <div class="cat-name">Power & Strategy</div>
-                <div class="cat-count">10 titles</div>
-            </a>
-            <a href="#books" class="cat-card reveal" onclick="event.preventDefault(); applyFilter('influence')">
-                <span class="cat-icon"><i class="fas fa-magnet"></i></span>
-                <div class="cat-name">Persuasion</div>
-                <div class="cat-count">9 titles</div>
-            </a>
-            <a href="#books" class="cat-card reveal" onclick="event.preventDefault(); applyFilter('behavior')">
-                <span class="cat-icon"><i class="fas fa-network-wired"></i></span>
-                <div class="cat-name">Neuroscience</div>
                 <div class="cat-count">7 titles</div>
             </a>
-            <a href="#books" class="cat-card reveal" onclick="event.preventDefault(); applyFilter('behavior')">
+            <a href="#books" class="cat-card reveal"
+                onclick="event.preventDefault(); applyCategoryFilter('Mind Control')">
+                <span class="cat-icon"><i class="fas fa-eye"></i></span>
+                <div class="cat-name">Mind Control</div>
+                <div class="cat-count">3 titles</div>
+            </a>
+            <a href="#books" class="cat-card reveal"
+                onclick="event.preventDefault(); applyCategoryFilter('Power Dynamics')">
+                <span class="cat-icon"><i class="fas fa-chess-knight"></i></span>
+                <div class="cat-name">Power &amp; Strategy</div>
+                <div class="cat-count">1 title</div>
+            </a>
+            <a href="#books" class="cat-card reveal"
+                onclick="event.preventDefault(); applyCategoryFilter('Persuasion')">
+                <span class="cat-icon"><i class="fas fa-magnet"></i></span>
+                <div class="cat-name">Persuasion</div>
+                <div class="cat-count">3 titles</div>
+            </a>
+            <a href="#books" class="cat-card reveal"
+                onclick="event.preventDefault(); applyCategoryFilter('Behavioral Science')">
                 <span class="cat-icon"><i class="fas fa-project-diagram"></i></span>
                 <div class="cat-name">Behavioral Science</div>
-                <div class="cat-count">11 titles</div>
+                <div class="cat-count">3 titles</div>
+            </a>
+            <a href="#books" class="cat-card reveal"
+                onclick="event.preventDefault(); applyCategoryFilter('Mind Games')">
+                <span class="cat-icon"><i class="fas fa-dice"></i></span>
+                <div class="cat-name">Mind Games</div>
+                <div class="cat-count">2 titles</div>
+            </a>
+            <a href="#books" class="cat-card reveal"
+                onclick="event.preventDefault(); applyCategoryFilter('Human Nature')">
+                <span class="cat-icon"><i class="fas fa-leaf"></i></span>
+                <div class="cat-name">Human Nature</div>
+                <div class="cat-count">1 title</div>
+            </a>
+            <a href="#books" class="cat-card reveal"
+                onclick="event.preventDefault(); applyCategoryFilter('Human Behavior')">
+                <span class="cat-icon"><i class="fas fa-users"></i></span>
+                <div class="cat-name">Human Behavior</div>
+                <div class="cat-count">1 title</div>
             </a>
             <a href="#contact" class="cat-card reveal" style="border-style:dashed;">
                 <span class="cat-icon"><i class="fas fa-plus"></i></span>
@@ -4517,36 +4840,50 @@
         </div>
 
         <div class="seo-highlight-box">
-            <strong>Definition:</strong> Dark psychology is the study of how people use manipulation, coercion, and deceptive persuasion to influence others for their own benefit. It draws on empirical research into the dark triad (narcissism, Machiavellianism, and psychopathy) and equips readers with the cognitive tools needed to recognize, deconstruct, and resist covert psychological tactics.
+            <strong>Definition:</strong> Dark psychology is the study of how people use manipulation, coercion, and
+            deceptive persuasion to influence others for their own benefit. It draws on empirical research into the dark
+            triad (narcissism, Machiavellianism, and psychopathy) and equips readers with the cognitive tools needed to
+            recognize, deconstruct, and resist covert psychological tactics.
         </div>
 
         <div class="seo-grid-2">
             <div class="seo-card">
                 <h3>The Dark Triad: Core Personality Traits</h3>
-                <p>Modern clinical research categorizes predatory and highly manipulative interpersonal behavior through the framework of the "Dark Triad"—three distinct but frequently overlapping psychological constructs:</p>
-                
+                <p>Modern clinical research categorizes predatory and highly manipulative interpersonal behavior through
+                    the framework of the "Dark Triad"—three distinct but frequently overlapping psychological
+                    constructs:</p>
+
                 <div class="triad-grid">
                     <div class="triad-item">
                         <h4>Narcissism</h4>
-                        <p>Grandiose self-perception, intense entitlement, vulnerability to ego threats, and a profound lack of authentic empathy.</p>
+                        <p>Grandiose self-perception, intense entitlement, vulnerability to ego threats, and a profound
+                            lack of authentic empathy.</p>
                     </div>
                     <div class="triad-item">
                         <h4>Machiavellianism</h4>
-                        <p>Cynical calculation, strategic duplicity, ethical detachment, and viewing relationships purely as utilitarian leverage.</p>
+                        <p>Cynical calculation, strategic duplicity, ethical detachment, and viewing relationships
+                            purely as utilitarian leverage.</p>
                     </div>
                     <div class="triad-item">
                         <h4>Psychopathy</h4>
-                        <p>Chronic impulsivity, superficial charm, diminished anxiety, callousness, and an absence of remorse or guilt.</p>
+                        <p>Chronic impulsivity, superficial charm, diminished anxiety, callousness, and an absence of
+                            remorse or guilt.</p>
                     </div>
                 </div>
             </div>
 
             <div class="seo-card">
                 <h3>Manipulation vs. Persuasion: The Line</h3>
-                <p>Persuasion and manipulation often leverage similar behavioral principles, but their underlying intent and transparency diverge sharply:</p>
-                <p><strong>Ethical Persuasion:</strong> Openly reveals intent, provides truthful context, appeals to rational reasoning, and honors the counterparty's full autonomy to say "no" without retaliation or manufactured guilt.</p>
-                <p><strong>Covert Manipulation:</strong> Conceals motives, exploits emotional vulnerabilities (such as fear of abandonment, guilt, or cognitive biases), and alters perception through distortion so the target acts against their best interests.</p>
-                <p><em>The Golden Rule Test:</em> Would the strategy remain effective if the other person understood exactly what techniques were being applied? If not, it is manipulation.</p>
+                <p>Persuasion and manipulation often leverage similar behavioral principles, but their underlying intent
+                    and transparency diverge sharply:</p>
+                <p><strong>Ethical Persuasion:</strong> Openly reveals intent, provides truthful context, appeals to
+                    rational reasoning, and honors the counterparty's full autonomy to say "no" without retaliation or
+                    manufactured guilt.</p>
+                <p><strong>Covert Manipulation:</strong> Conceals motives, exploits emotional vulnerabilities (such as
+                    fear of abandonment, guilt, or cognitive biases), and alters perception through distortion so the
+                    target acts against their best interests.</p>
+                <p><em>The Golden Rule Test:</em> Would the strategy remain effective if the other person understood
+                    exactly what techniques were being applied? If not, it is manipulation.</p>
             </div>
         </div>
     </section>
@@ -4566,56 +4903,73 @@
                     <div class="tactic-num">1</div>
                     <div class="tactic-content">
                         <h4>Gaslighting</h4>
-                        <p>Systematically disputing another person's memory, perception, or cognitive competence to make them question their own sanity and rely on the manipulator's narrative.</p>
-                        <div class="tactic-defense"><i class="fas fa-shield-alt"></i> Defense: Keep written logs, save message histories, and validate your reality with independent third parties.</div>
+                        <p>Systematically disputing another person's memory, perception, or cognitive competence to make
+                            them question their own sanity and rely on the manipulator's narrative.</p>
+                        <div class="tactic-defense"><i class="fas fa-shield-alt"></i> Defense: Keep written logs, save
+                            message histories, and validate your reality with independent third parties.</div>
                     </div>
                 </li>
                 <li class="tactic-item">
                     <div class="tactic-num">2</div>
                     <div class="tactic-content">
                         <h4>Love Bombing</h4>
-                        <p>Flooding a target with disproportional affection, admiration, and premature intimacy to manufacture rapid dependency before introducing behavioral control.</p>
-                        <div class="tactic-defense"><i class="fas fa-shield-alt"></i> Defense: Maintain relationship pacing, establish early boundaries, and observe how they react to gentle limits.</div>
+                        <p>Flooding a target with disproportional affection, admiration, and premature intimacy to
+                            manufacture rapid dependency before introducing behavioral control.</p>
+                        <div class="tactic-defense"><i class="fas fa-shield-alt"></i> Defense: Maintain relationship
+                            pacing, establish early boundaries, and observe how they react to gentle limits.</div>
                     </div>
                 </li>
                 <li class="tactic-item">
                     <div class="tactic-num">3</div>
                     <div class="tactic-content">
                         <h4>Guilt-Tripping &amp; Inverted Victimhood</h4>
-                        <p>Reframing boundaries or legitimate accountability as personal attacks, coercing the target into apologizing for harms they did not commit (DARVO pattern).</p>
-                        <div class="tactic-defense"><i class="fas fa-shield-alt"></i> Defense: Differentiate between healthy empathy and unreasonable obligation; decline ownership of another's emotional state.</div>
+                        <p>Reframing boundaries or legitimate accountability as personal attacks, coercing the target
+                            into apologizing for harms they did not commit (DARVO pattern).</p>
+                        <div class="tactic-defense"><i class="fas fa-shield-alt"></i> Defense: Differentiate between
+                            healthy empathy and unreasonable obligation; decline ownership of another's emotional state.
+                        </div>
                     </div>
                 </li>
                 <li class="tactic-item">
                     <div class="tactic-num">4</div>
                     <div class="tactic-content">
                         <h4>Triangulation</h4>
-                        <p>Bringing a third party (whether an ex-partner, coworker, or rival) into dynamic tensions to create manufactured insecurity and provoke competitive subservience.</p>
-                        <div class="tactic-defense"><i class="fas fa-shield-alt"></i> Defense: Never compete for validation; address communications directly with primary parties only and disregard comparative bait.</div>
+                        <p>Bringing a third party (whether an ex-partner, coworker, or rival) into dynamic tensions to
+                            create manufactured insecurity and provoke competitive subservience.</p>
+                        <div class="tactic-defense"><i class="fas fa-shield-alt"></i> Defense: Never compete for
+                            validation; address communications directly with primary parties only and disregard
+                            comparative bait.</div>
                     </div>
                 </li>
                 <li class="tactic-item">
                     <div class="tactic-num">5</div>
                     <div class="tactic-content">
                         <h4>Silent Treatment &amp; Stonewalling</h4>
-                        <p>Abruptly terminating interaction and withholding communication as psychological punishment, designed to induce panic and force unconditional capitulation.</p>
-                        <div class="tactic-defense"><i class="fas fa-shield-alt"></i> Defense: Refuse to chase, plead, or over-apologize; permit them their silence while continuing your independent routine.</div>
+                        <p>Abruptly terminating interaction and withholding communication as psychological punishment,
+                            designed to induce panic and force unconditional capitulation.</p>
+                        <div class="tactic-defense"><i class="fas fa-shield-alt"></i> Defense: Refuse to chase, plead,
+                            or over-apologize; permit them their silence while continuing your independent routine.
+                        </div>
                     </div>
                 </li>
                 <li class="tactic-item">
                     <div class="tactic-num">6</div>
                     <div class="tactic-content">
                         <h4>Foot-in-the-Door Escalation</h4>
-                        <p>Gaining compliance on a minor, seemingly negligible request first, which alters self-perception and drastically raises acceptance rates for subsequent severe demands.</p>
-                        <div class="tactic-defense"><i class="fas fa-shield-alt"></i> Defense: Treat each request on its distinct merits; do not let prior small courtesies obligate major concessions.</div>
+                        <p>Gaining compliance on a minor, seemingly negligible request first, which alters
+                            self-perception and drastically raises acceptance rates for subsequent severe demands.</p>
+                        <div class="tactic-defense"><i class="fas fa-shield-alt"></i> Defense: Treat each request on its
+                            distinct merits; do not let prior small courtesies obligate major concessions.</div>
                     </div>
                 </li>
                 <li class="tactic-item">
                     <div class="tactic-num">7</div>
                     <div class="tactic-content">
                         <h4>Manufactured Scarcity &amp; Artificial Urgency</h4>
-                        <p>Simulating ticking clocks, limited opportunity, or fabricated competition to trigger primal loss aversion and override reflective, logical judgment.</p>
-                        <div class="tactic-defense"><i class="fas fa-shield-alt"></i> Defense: Institute a mandatory cooling-off period before signing, agreeing, or conceding to urgent demands.</div>
+                        <p>Simulating ticking clocks, limited opportunity, or fabricated competition to trigger primal
+                            loss aversion and override reflective, logical judgment.</p>
+                        <div class="tactic-defense"><i class="fas fa-shield-alt"></i> Defense: Institute a mandatory
+                            cooling-off period before signing, agreeing, or conceding to urgent demands.</div>
                     </div>
                 </li>
             </ol>
@@ -4719,84 +5073,105 @@
             <details class="faq">
                 <summary>What is dark psychology?</summary>
                 <div class="faq-answer">
-                    Dark psychology is the study of how people use manipulation, coercion, and deception to influence others for their own benefit. It draws on research into the dark triad (narcissism, Machiavellianism, and psychopathy) and helps readers recognize and resist these tactics.
+                    Dark psychology is the study of how people use manipulation, coercion, and deception to influence
+                    others for their own benefit. It draws on research into the dark triad (narcissism,
+                    Machiavellianism, and psychopathy) and helps readers recognize and resist these tactics.
                 </div>
             </details>
 
             <details class="faq">
                 <summary>What is the best dark psychology book for beginners?</summary>
                 <div class="faq-answer">
-                    Dark Psychology by Jonathan Mind and Read People Like a Book by Patrick King are our top beginner recommendations. They explain manipulation tactics in plain language, use real-world examples from everyday life, and provide practical defensive techniques.
+                    Dark Psychology by Jonathan Mind and Read People Like a Book by Patrick King are our top beginner
+                    recommendations. They explain manipulation tactics in plain language, use real-world examples from
+                    everyday life, and provide practical defensive techniques.
                 </div>
             </details>
 
             <details class="faq">
                 <summary>Is dark psychology real or a myth?</summary>
                 <div class="faq-answer">
-                    Dark psychology is a popular descriptor rather than a formal academic degree, but the behaviors it covers are deeply researched. Studies on the dark triad, coercive control, and persuasion science provide the scientific foundation for understanding these tactics.
+                    Dark psychology is a popular descriptor rather than a formal academic degree, but the behaviors it
+                    covers are deeply researched. Studies on the dark triad, coercive control, and persuasion science
+                    provide the scientific foundation for understanding these tactics.
                 </div>
             </details>
 
             <details class="faq">
                 <summary>Is it ethical to read books about manipulation?</summary>
                 <div class="faq-answer">
-                    Yes, reading about manipulation is ethical and often protective. Understanding tactics like gaslighting and covert persuasion makes you far harder to exploit. Our library focuses on awareness, boundary-setting, and defense, not harming others.
+                    Yes, reading about manipulation is ethical and often protective. Understanding tactics like
+                    gaslighting and covert persuasion makes you far harder to exploit. Our library focuses on awareness,
+                    boundary-setting, and defense, not harming others.
                 </div>
             </details>
 
             <details class="faq">
                 <summary>What are the most common manipulation tactics?</summary>
                 <div class="faq-answer">
-                    The most common manipulation tactics are gaslighting, love bombing, guilt-tripping, triangulation, the silent treatment, foot-in-the-door requests, and manufactured scarcity. Each one exploits normal human emotional needs and cognitive vulnerabilities.
+                    The most common manipulation tactics are gaslighting, love bombing, guilt-tripping, triangulation,
+                    the silent treatment, foot-in-the-door requests, and manufactured scarcity. Each one exploits normal
+                    human emotional needs and cognitive vulnerabilities.
                 </div>
             </details>
 
             <details class="faq">
                 <summary>What is the difference between persuasion and manipulation?</summary>
                 <div class="faq-answer">
-                    Persuasion openly appeals to someone's reasoning and leaves them free to say no, while manipulation conceals intent and exploits weaknesses. A good test: would the tactic still work if the other person knew exactly what you were doing?
+                    Persuasion openly appeals to someone's reasoning and leaves them free to say no, while manipulation
+                    conceals intent and exploits weaknesses. A good test: would the tactic still work if the other
+                    person knew exactly what you were doing?
                 </div>
             </details>
 
             <details class="faq">
                 <summary>Which dark psychology books cover narcissism and gaslighting?</summary>
                 <div class="faq-answer">
-                    Gaslighting - 4 Books in 1 and Dark Psychology and Manipulation directly address narcissism and gaslighting. They walk through narcissistic abuse cycles, explain covert escalation, and provide boundary scripts to disengage safely.
+                    Gaslighting - 4 Books in 1 and Dark Psychology and Manipulation directly address narcissism and
+                    gaslighting. They walk through narcissistic abuse cycles, explain covert escalation, and provide
+                    boundary scripts to disengage safely.
                 </div>
             </details>
 
             <details class="faq">
                 <summary>What formats are available in this dark psychology library?</summary>
                 <div class="faq-answer">
-                    Most dark psychology books in our library are available in digital PDF, EPUB, and MOBI formats for direct reading on phones, e-readers, tablets, and desktop computers.
+                    Most dark psychology books in our library are available in digital PDF, EPUB, and MOBI formats for
+                    direct reading on phones, e-readers, tablets, and desktop computers.
                 </div>
             </details>
 
             <details class="faq">
                 <summary>How do I download or access books from the library?</summary>
                 <div class="faq-answer">
-                    Simply browse the library grid, click on any title to view details, and click download or read online to verify access. Digital access is instant and free.
+                    Browse the library, open any title, and choose Download Free. Downloads are unlocked through a short
+                    sponsor offer; access never requires payment or an email address.
                 </div>
             </details>
 
             <details class="faq">
                 <summary>Can dark psychology books help in relationships or at work?</summary>
                 <div class="faq-answer">
-                    Yes, dark psychology books help you spot manipulation in personal relationships and office politics before it causes damage. Readers use them to handle manipulative colleagues, recognize toxic partners, and negotiate boundaries.
+                    Yes, dark psychology books help you spot manipulation in personal relationships and office politics
+                    before it causes damage. Readers use them to handle manipulative colleagues, recognize toxic
+                    partners, and negotiate boundaries.
                 </div>
             </details>
 
             <details class="faq">
                 <summary>What is the Dark Triad in psychology?</summary>
                 <div class="faq-answer">
-                    The Dark Triad comprises three overlapping personality traits: Narcissism (grandiosity and entitlement), Machiavellianism (strategic deceit and self-interest), and Psychopathy (impulsivity and callous lack of empathy).
+                    The Dark Triad comprises three overlapping personality traits: Narcissism (grandiosity and
+                    entitlement), Machiavellianism (strategic deceit and self-interest), and Psychopathy (impulsivity
+                    and callous lack of empathy).
                 </div>
             </details>
 
             <details class="faq">
                 <summary>Why does PsychoSculpt focus on defensive psychological knowledge?</summary>
                 <div class="faq-answer">
-                    We believe psychological literacy protects personal sovereignty. Learning how coercive influence functions allows readers to establish unshakeable boundaries and resist deception in daily life.
+                    We believe psychological literacy protects personal sovereignty. Learning how coercive influence
+                    functions allows readers to establish unshakeable boundaries and resist deception in daily life.
                 </div>
             </details>
         </div>
@@ -4813,18 +5188,27 @@
 
         <div class="eeat-card">
             <div class="eeat-badges">
-                <div class="eeat-badge"><i class="fas fa-check-double"></i> Peer-Reviewed Foundation</div>
+                <div class="eeat-badge"><i class="fas fa-check-double"></i> Research-Backed References</div>
                 <div class="eeat-badge"><i class="fas fa-shield-heart"></i> Defense-First Editorial Policy</div>
-                <div class="eeat-badge"><i class="fas fa-certificate"></i> Verified Digital Editions</div>
+                <div class="eeat-badge"><i class="fas fa-certificate"></i> Curated Digital Editions</div>
                 <div class="eeat-badge"><i class="fas fa-history"></i> Updated: October 2026</div>
             </div>
 
             <p style="color:var(--text-muted);font-size:0.92rem;line-height:1.65;margin-bottom:20px;">
-                Our collection references seminal psychological research into interpersonal influence and personality dynamics, including the foundational Dark Triad studies by Delroy L. Paulhus and Kevin M. Williams (2002, <em>Journal of Research in Personality</em>), Dr. Robert Cialdini's compliance and persuasion principles, and American Psychological Association (APA) behavioral guidelines.
+                Our collection references seminal psychological research into interpersonal influence and personality
+                dynamics, including the foundational Dark Triad studies by Delroy L. Paulhus and Kevin M. Williams
+                (2002, <em>Journal of Research in Personality</em>), Dr. Robert Cialdini's compliance and persuasion
+                principles, and American Psychological Association (APA) behavioral guidelines.
             </p>
 
             <div class="disclaimer-box">
-                <strong>Educational &amp; Safety Notice:</strong> PsychoSculpt provides these digital titles exclusively for educational analysis, cognitive self-defense, and psychological literacy. These materials are never intended to harm others or replace professional mental health counsel. If you or someone you know is experiencing coercive control, domestic abuse, or relationship exploitation, reach out for confidential support: contact the <strong>National Domestic Violence Hotline</strong> at 1-800-799-SAFE (7233) or visit <a href="https://www.thehotline.org/" target="_blank" rel="noopener noreferrer">thehotline.org</a>.
+                <strong>Educational &amp; Safety Notice:</strong> PsychoSculpt provides these digital titles exclusively
+                for educational analysis, cognitive self-defense, and psychological literacy. These materials are never
+                intended to harm others or replace professional mental health counsel. If you or someone you know is
+                experiencing coercive control, domestic abuse, or relationship exploitation, reach out for confidential
+                support: contact the <strong>National Domestic Violence Hotline</strong> at 1-800-799-SAFE (7233) or
+                visit <a href="https://www.thehotline.org/" target="_blank"
+                    rel="noopener noreferrer">thehotline.org</a>.
             </div>
         </div>
     </section>
@@ -4835,10 +5219,11 @@
             <div class="contact-info reveal-left">
                 <span class="kicker">Can't Find What You Need?</span>
                 <h2>Request <em>Any Book</em><br>We'll Find It.</h2>
-                <p>Our library grows weekly. If you're looking for a specific title on psychology, manipulation, power
-                    dynamics, or human behavior — tell us and we'll deliver it straight to your inbox.</p>
+                <p>Tell us what's missing from the shelf. If you're looking for a specific title on psychology,
+                    manipulation, power
+                    dynamics, or human behavior, we'll look for it and add it to the library.</p>
                 <div class="contact-perks">
-                    <div class="perk"><i class="fas fa-check-circle"></i> Delivered to your email within 24 hours</div>
+                    <div class="perk"><i class="fas fa-check-circle"></i> No email required</div>
                     <div class="perk"><i class="fas fa-check-circle"></i> PDF & EPUB formats available</div>
                     <div class="perk"><i class="fas fa-check-circle"></i> Any topic, any author</div>
                     <div class="perk"><i class="fas fa-check-circle"></i> Completely free, always</div>
@@ -4846,15 +5231,15 @@
             </div>
             <div class="contact-form-wrap reveal-right">
                 <div class="form-title">Book Request</div>
-                <div class="form-sub">Fill in the details and we'll get back to you</div>
+                <div class="form-sub">Tell us what you're looking for</div>
                 <form action="https://getform.io/f/bnlxmmzb" method="POST">
                     <div class="form-group">
                         <label class="form-label">Your Name</label>
                         <input type="text" name="name" class="form-control" placeholder="e.g. John Carter" required>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Email Address</label>
-                        <input type="email" name="email" class="form-control" placeholder="you@example.com" required>
+                        <label class="form-label">Email Address (optional)</label>
+                        <input type="email" name="email" class="form-control" placeholder="you@example.com (optional)">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Book Request</label>
@@ -4898,152 +5283,8 @@
         </div>
     </div>
 
-    <!-- SECURE OTP MODAL -->
-    <div class="modal-backdrop" id="otpModal">
-        <div class="modal-scrim" onclick="closeOTPModal()"></div>
-        <div class="modal-panel otp-panel">
-            <button class="modal-close-btn" onclick="closeOTPModal()"><i class="fas fa-times"></i></button>
-            <div class="otp-body">
-                <div class="otp-icon"><i class="fas fa-lock"></i></div>
-                <h2 class="serif">Verify Access</h2>
-                <p class="otp-subtitle">Requesting access to: <strong id="otp-book-title"></strong></p>
-
-                <!-- STEP 1: EMAIL -->
-                <div id="otp-step-1">
-                    <p class="otp-desc">Please enter a valid email address to receive your secure verification code. We
-                        protect your privacy.</p>
-                    <div class="form-group">
-                        <input type="email" id="user-email" class="form-control" placeholder="your@email.com" required>
-                    </div>
-                    <button class="btn-primary w-100" onclick="sendOTP()" id="btn-send-otp">
-                        <i class="fas fa-paper-plane"></i> Send Verification Code
-                    </button>
-                </div>
-
-                <!-- STEP 2: ENTER OTP -->
-                <div id="otp-step-2" style="display: none;">
-                    <p class="otp-desc">We've sent a 4-digit code to <strong id="sent-email-display"></strong>.</p>
-                    <div class="otp-inputs">
-                        <input type="text" class="otp-box" maxlength="1" oninput="focusNext(this)">
-                        <input type="text" class="otp-box" maxlength="1" oninput="focusNext(this)">
-                        <input type="text" class="otp-box" maxlength="1" oninput="focusNext(this)">
-                        <input type="text" class="otp-box" maxlength="1" oninput="focusNext(this)">
-                    </div>
-                    <button class="btn-primary w-100" onclick="verifyOTP()" id="btn-verify-otp">
-                        <i class="fas fa-unlock-alt"></i> Verify & Unlock Book
-                    </button>
-                    <div class="otp-resend"><a href="javascript:void(0)" onclick="resetOTP()">Change Email Address</a>
-                    </div>
-                </div>
-
-                <!-- STEP 3: SUCCESS -->
-                <div id="otp-step-3" style="display: none; text-align: center;">
-                    <div class="otp-success-icon"><i class="fas fa-check-circle"></i></div>
-                    <h3 class="serif" style="margin-bottom:10px;">Access Granted!</h3>
-                    <p class="otp-desc">Welcome email sent! Redirecting to your book...</p>
-                </div>
-
-                <div class="otp-error" id="otp-error"></div>
-            </div>
-        </div>
-    </div>
-
     <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top"><i
             class="fas fa-arrow-up"></i></button>
-
-    <!-- ─── APPS SCRIPT BACKEND ──────────────────────────────────────────
-WHAT THIS DOES:
-  • Receives OTP requests from your HTML page
-  • Checks disposable/temp email domains and rejects them
-  • Sends a 4-digit OTP via Gmail (free, 100/day)
-  • Verifies the OTP when user enters it
-  • Saves the verified email + timestamp to a Google Sheet (if configured)
-  • Sends a welcome email after successful verification
-  • Returns the book download URL
-
-SETUP:
-  1. Go to https://script.google.com/ → New Project
-  2. Delete any placeholder code, then paste the code below
-  3. Click Deploy → New Deployment → Web App
-  4. Set: Execute as = "Me", Who has access = "Anyone"
-  5. Click Deploy, then copy the Web App URL
-  6. In this HTML file, find "const API_URL" and paste the URL there
-  7. (Optional) Create a Google Sheet and set SHEET_ID below to save emails
-
-
-function doPost(e) {
-  var data = JSON.parse(e.postData.contents);
-  var action = data.action;
-  if (action === 'requestOTP') return handleRequestOTP(data);
-  if (action === 'verifyOTP')   return handleVerifyOTP(data);
-  return respond(false, 'Unknown action');
-}
-function doGet() {
-  return HtmlService.createHtmlOutput('PsychoSculpt OTP Service running.');
-}
-// CONFIG
-var OTP_EXPIRY_MINUTES = 10;
-var SENDER_NAME = 'PsychoSculpt Books';
-var SHEET_ID = '16cruVutBb1GPNGBtAJko9AvOgYdZHRgletnnyEwtj6M'; // Optional: create a Google Sheet, copy its ID from the URL, paste here to save emails
-var BOOK_URLS = { default: 'https://psychosculpt5.blogspot.com/?m=1#' };
-// DISPOSABLE DOMAINS (short list; extend as needed)
-var DISPOSABLE = {};
-['mailinator.com','guerrillamail.com','temp-mail.org','10minutemail.com','yopmail.com',
-'trashmail.com','maildrop.cc','getnada.com','throwaway.email','sharklasers.com','burnermail.io',
-'tempmail.net','fakeinbox.com','mailnator.com','spambox.us','dispostable.com','mailexpire.com',
-'mytemp.email','jetable.org','mailsac.com','mailcatch.com','e4ward.com','discard.email',
-'wegwerfmail.de','spamgourmet.com','mintemail.com','grr.la','temp-mail.ru','yopmail.fr',
-'yopmail.net','trashmail.net','trashmail.me','spambox.info','spambox.me','mailmetrash.com',
-'maileater.com','spam.la','spam.su','nurfuerspam.de','0815.ru','armyspy.com','cuvox.de',
-'dayrep.com','einrot.com','gustr.com','irish2me.com','jetable.com','kulturbetrieb.info',
-'nincsmail.com','pookmail.com','rhyta.com','superrito.com','trashymail.com','veryrealemail.com'].forEach(
-function(d){ DISPOSABLE[d] = true; });
-function handleRequestOTP(data) {
-  var email = (data.email || '').trim().toLowerCase();
-  if (!email || !email.includes('@')) return respond(false, 'Invalid email.');
-  var domain = email.split('@')[1];
-  if (DISPOSABLE[domain]) return respond(false, 'Temporary emails not allowed.');
-  var otp = String(Math.floor(1000 + Math.random() * 9000));
-  var cache = CacheService.getScriptCache();
-  cache.put('otp_' + email, otp, OTP_EXPIRY_MINUTES * 60);
-  try {
-    MailApp.sendEmail({
-      to: email, subject: 'Your PsychoSculpt Verification Code', name: SENDER_NAME,
-      htmlBody: '<div style="font-family:sans-serif;max-width:480px;margin:0 auto"><h2 style="color:#B30000">PsychoSculpt Books</h2><p>Your code:</p><div style="font-size:36px;letter-spacing:8px;font-weight:bold;color:#8B0000;text-align:center;padding:20px;background:#f5f5f5;border-radius:8px;margin:16px 0">' + otp + '</div><p>Expires in ' + OTP_EXPIRY_MINUTES + ' minutes.</p></div>' });
-  } catch(e) { return respond(false, 'Failed to send email.'); }
-  return respond(true, 'Code sent!');
-}
-function handleVerifyOTP(data) {
-  var email = (data.email || '').trim().toLowerCase();
-  var otp = (data.otp || '').trim();
-  var cache = CacheService.getScriptCache();
-  var stored = cache.get('otp_' + email);
-  if (!stored) return respond(false, 'No code found. Request a new one.');
-  if (stored !== otp) return respond(false, 'Invalid code.');
-  cache.remove('otp_' + email);
-  // Save email to Google Sheet (if SHEET_ID is configured)
-  if (SHEET_ID) {
-    try {
-      var sheet = SpreadsheetApp.openById(SHEET_ID).getActiveSheet();
-      sheet.appendRow([new Date(), email, data.bookId || 'default']);
-    } catch(e) {}
-  }
-  // Send welcome email
-  try {
-    MailApp.sendEmail({
-      to: email, subject: 'Welcome to PsychoSculpt Books!', name: SENDER_NAME,
-      htmlBody: '<div style="font-family:sans-serif;max-width:480px;margin:0 auto"><h2 style="color:#B30000">Welcome to PsychoSculpt Books</h2><p>Your access has been verified. Happy reading!</p><p style="font-size:12px;color:#999">You received this because you verified your email on our site.</p></div>' });
-  } catch(e) {}
-  var url = BOOK_URLS[data.bookId] || BOOK_URLS.default;
-  return respond(true, 'Access granted!', { url: url });
-}
-function respond(success, message, extra) {
-  extra = extra || {};
-  var result = { success: success, message: message };
-  for (var k in extra) result[k] = extra[k];
-  return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
-}
--->
 
     <!-- FOOTER -->
     <footer>
@@ -5117,6 +5358,8 @@ function respond(success, message, extra) {
         const searchInput = document.getElementById('searchInput');
         const cards = document.querySelectorAll('.book-card');
 
+        let activeCategoryFilter = null;
+
         function filterCards() {
             const q = searchInput.value.toLowerCase();
             const activePill = document.querySelector('.pill.active');
@@ -5129,7 +5372,9 @@ function respond(success, message, extra) {
                 const tags = card.dataset.tags || '';
                 const searchText = title + ' ' + author + ' ' + category + ' ' + tags;
                 const matchSearch = !q || searchText.includes(q);
-                const matchFilter = activeFilter === 'all' || tags.includes(activeFilter);
+                const matchFilter = activeCategoryFilter
+                    ? category === activeCategoryFilter.toLowerCase()
+                    : activeFilter === 'all' || tags.includes(activeFilter);
                 card.style.display = (matchSearch && matchFilter) ? '' : 'none';
             });
         }
@@ -5185,7 +5430,7 @@ function respond(success, message, extra) {
             const actionsEl = document.getElementById('modalActions');
             actionsEl.innerHTML = `
             <button class="btn-primary" onclick="_GK()">
-                <i class="fas fa-lock"></i> Verify and Download
+                <i class="fas fa-download"></i> Download Free
             </button>
             <a href="#contact" class="btn-ghost" onclick="closeBookModal()">
                 <i class="fas fa-envelope"></i> Request Format
@@ -5213,11 +5458,7 @@ function respond(success, message, extra) {
         // Close on Escape key
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape') {
-                if (document.getElementById('otpModal').classList.contains('open')) {
-                    closeOTPModal();
-                } else {
-                    closeBookModal();
-                }
+                closeBookModal();
             }
         });
 
@@ -5244,9 +5485,10 @@ function respond(success, message, extra) {
             });
         });
 
-        // ── 3D Scroll-Driven Animation Controller ──
+        // ── Hero 3D Books & Ambient Spotlight — Hyper Movement Controller ──
         const heroSection = document.querySelector('.hero');
-        const heroBooks = document.querySelectorAll('.stack-card-3d');
+        const heroStack = document.getElementById('heroBookStack');
+        const heroBooks = document.querySelectorAll('.book-3d-shelf-item');
         const featuredSection = document.querySelector('.featured-banner');
         const featuredBook = document.querySelector('.featured-book-3d');
         const featuredCover = featuredBook ? featuredBook.querySelector('.book-3d-front') : null;
@@ -5254,7 +5496,70 @@ function respond(success, message, extra) {
         let isHeroVisible = true;
         let isFeaturedVisible = false;
 
-        // High-performance visibility tracking
+        // Smooth spring physics state for mouse-driven hyper movement
+        let targetMX = 0, targetMY = 0;
+        let curMX = 0, curMY = 0;
+        const SPRING = 0.08;
+        let heroRafId = null;
+
+        function heroSpringLoop() {
+            curMX += (targetMX - curMX) * SPRING;
+            curMY += (targetMY - curMY) * SPRING;
+
+            const diff = Math.abs(curMX - targetMX) + Math.abs(curMY - targetMY);
+
+            heroBooks.forEach((book, index) => {
+                // Tiered responsiveness: front book has maximum reactivity
+                let weight = 1;
+                if (index === 0) weight = 0.45;       // Back book
+                else if (index === 1) weight = 0.75;  // Middle book
+                else if (index === 2) weight = 1.25;  // Front book
+
+                const driftX = (curMX * 20 * weight).toFixed(2);
+                const driftY = (curMY * 14 * weight).toFixed(2);
+                const rotY = (curMX * 12 * weight).toFixed(2);
+                const rotX = (-curMY * 8 * weight).toFixed(2);
+
+                book.style.setProperty('--mouse-drift-x', `${driftX}px`);
+                book.style.setProperty('--mouse-drift-y', `${driftY}px`);
+                book.style.setProperty('--mouse-rot-y', `${rotY}deg`);
+                book.style.setProperty('--mouse-rot-x', `${rotX}deg`);
+            });
+
+            if (diff > 0.002) {
+                heroRafId = requestAnimationFrame(heroSpringLoop);
+            } else {
+                heroRafId = null;
+            }
+        }
+
+        // Steer dynamic 3D perspective and ambient spotlight on hero mousemove
+        if (heroSection) {
+            const heroBg = heroSection.querySelector('.hero-bg');
+            heroSection.addEventListener('mousemove', (e) => {
+                const hr = heroSection.getBoundingClientRect();
+                targetMX = (e.clientX - hr.left) / hr.width - 0.5;  // -0.5 … 0.5
+                targetMY = (e.clientY - hr.top) / hr.height - 0.5;
+
+                if (!heroRafId) heroRafId = requestAnimationFrame(heroSpringLoop);
+
+                // Interactive ambient spotlight
+                if (heroBg) {
+                    const px = (((e.clientX - hr.left) / hr.width) * 100).toFixed(1);
+                    const py = (((e.clientY - hr.top) / hr.height) * 100).toFixed(1);
+                    heroBg.style.setProperty('--mouse-x', `${px}%`);
+                    heroBg.style.setProperty('--mouse-y', `${py}%`);
+                }
+            }, { passive: true });
+
+            heroSection.addEventListener('mouseleave', () => {
+                targetMX = 0;
+                targetMY = 0;
+                if (!heroRafId) heroRafId = requestAnimationFrame(heroSpringLoop);
+            }, { passive: true });
+        }
+
+        // ── Visibility tracking for scroll animations ──
         const visibilityObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.target === heroSection) {
@@ -5268,7 +5573,7 @@ function respond(success, message, extra) {
         if (heroSection) visibilityObserver.observe(heroSection);
         if (featuredSection) visibilityObserver.observe(featuredSection);
 
-        // Optimized animation frame throttle
+        // Optimized animation frame scroll handler
         let tick = false;
         window.addEventListener('scroll', () => {
             if (!tick) {
@@ -5281,31 +5586,43 @@ function respond(success, message, extra) {
         }, { passive: true });
 
         function updateScrollAnimations() {
-            const scrollTop = window.scrollY;
+            const scrollY = window.scrollY;
 
-            // 1. Hero stack fanning on scroll
+            // 1. Hero Hyper Movement: 3D fanning & text drift on scroll
             if (isHeroVisible && heroSection) {
                 const heroHeight = heroSection.offsetHeight;
-                const progress = Math.min(1, Math.max(0, scrollTop / heroHeight));
+                const progress = Math.min(1.2, Math.max(0, scrollY / (heroHeight * 0.85)));
 
+                // Left Column Elements Parallax
+                const heroTitle = heroSection.querySelector('.hero-title');
+                const heroSub = heroSection.querySelector('.hero-sub');
+                const heroActions = heroSection.querySelector('.hero-actions');
+                const heroStats = heroSection.querySelector('.hero-stats');
+
+                if (heroTitle) heroTitle.style.transform = `translateY(${progress * 26}px)`;
+                if (heroSub) heroSub.style.transform = `translateY(${progress * 42}px)`;
+                if (heroActions) heroActions.style.transform = `translateY(${progress * 54}px)`;
+                if (heroStats) heroStats.style.transform = `translateY(${progress * 66}px)`;
+
+                // 3D Books Dynamic Fanning / Hyper-Separation on Scroll
                 heroBooks.forEach((book, index) => {
-                    if (index === 0) { // Back Book
-                        book.style.setProperty('--scroll-drift-x', `${progress * -90}px`);
-                        book.style.setProperty('--scroll-drift-y', `${progress * 25}px`);
-                        book.style.setProperty('--scroll-drift-z', `${progress * -50}px`);
-                        book.style.setProperty('--scroll-rot-y', `${progress * 16}deg`);
-                        book.style.setProperty('--scroll-rot-z', `${progress * 3}deg`);
-                    } else if (index === 1) { // Middle Book
-                        book.style.setProperty('--scroll-drift-x', `${progress * 15}px`);
-                        book.style.setProperty('--scroll-drift-y', `${progress * -30}px`);
-                        book.style.setProperty('--scroll-drift-z', `${progress * -20}px`);
-                        book.style.setProperty('--scroll-rot-x', `${progress * 8}deg`);
-                        book.style.setProperty('--scroll-rot-y', `${progress * -4}deg`);
-                    } else if (index === 2) { // Front Book
-                        book.style.setProperty('--scroll-drift-x', `${progress * 110}px`);
-                        book.style.setProperty('--scroll-drift-y', `${progress * 30}px`);
-                        book.style.setProperty('--scroll-drift-z', `${progress * 50}px`);
-                        book.style.setProperty('--scroll-rot-y', `${progress * -18}deg`);
+                    if (index === 0) { // Back Book (Greene): fans deep right & back
+                        book.style.setProperty('--scroll-drift-x', `${progress * 65}px`);
+                        book.style.setProperty('--scroll-drift-y', `${progress * 22}px`);
+                        book.style.setProperty('--scroll-drift-z', `${progress * -55}px`);
+                        book.style.setProperty('--scroll-rot-y', `${progress * 12}deg`);
+                        book.style.setProperty('--scroll-rot-z', `${progress * 4}deg`);
+                    } else if (index === 1) { // Middle Book (Cooper): floats upward in center lane
+                        book.style.setProperty('--scroll-drift-x', `${progress * -8}px`);
+                        book.style.setProperty('--scroll-drift-y', `${progress * -34}px`);
+                        book.style.setProperty('--scroll-drift-z', `${progress * -15}px`);
+                        book.style.setProperty('--scroll-rot-x', `${progress * 6}deg`);
+                        book.style.setProperty('--scroll-rot-y', `${progress * -2}deg`);
+                    } else if (index === 2) { // Front Book (Mind): glides forward & left
+                        book.style.setProperty('--scroll-drift-x', `${progress * -65}px`);
+                        book.style.setProperty('--scroll-drift-y', `${progress * 24}px`);
+                        book.style.setProperty('--scroll-drift-z', `${progress * 55}px`);
+                        book.style.setProperty('--scroll-rot-y', `${progress * -14}deg`);
                         book.style.setProperty('--scroll-rot-z', `${progress * -5}deg`);
                     }
                 });
@@ -5316,11 +5633,9 @@ function respond(success, message, extra) {
                 const rect = featuredSection.getBoundingClientRect();
                 const viewHeight = window.innerHeight;
 
-                // Progress: 0 when banner enters viewport, 1 when it leaves
                 const entryProgress = (viewHeight - rect.top) / (viewHeight + rect.height);
                 const progress = Math.min(1, Math.max(0, entryProgress));
 
-                // Map progress [0.15, 0.55] to [0, 1] for opening
                 let openProgress = 0;
                 if (progress > 0.15) {
                     openProgress = Math.min(1, (progress - 0.15) / 0.4);
@@ -5329,28 +5644,11 @@ function respond(success, message, extra) {
                 const openAngle = openProgress * -130;
                 featuredCover.style.setProperty('--book-cover-open', `${openAngle}deg`);
 
-                // Spine rotates slightly forward as it opens
                 const yRot = -20 + (openProgress * 22);
                 const xRot = 15 - (openProgress * 5);
                 featuredBook.style.transform = `rotateY(${yRot}deg) rotateX(${xRot}deg) rotateZ(-3deg)`;
             }
         }
-
-        // ── On load: if already verified, show badge and hide preloader early ──
-        document.addEventListener('DOMContentLoaded', function () {
-            if (localStorage.getItem('psycho_sculpt_verified') === 'true') {
-                document.body.classList.add('verified-user');
-                // Add verified badge to nav
-                const nav = document.querySelector('.nav-inner');
-                if (nav && !document.getElementById('verified-badge')) {
-                    const badge = document.createElement('div');
-                    badge.id = 'verified-badge';
-                    badge.style.cssText = 'display:flex;align-items:center;gap:6px;background:rgba(139,0,0,0.15);border:1px solid var(--border-hot);padding:4px 12px;border-radius:4px;font-size:0.7rem;font-family:DM Mono,monospace;letter-spacing:0.1em;color:var(--red-300);text-transform:uppercase';
-                    badge.innerHTML = '<i class="fas fa-check-circle" style="color:var(--red-400)"></i> Verified';
-                    nav.appendChild(badge);
-                }
-            }
-        });
 
         // ── Preloader Progress Simulation ──
         const preloaderEl = document.getElementById('preloader');
@@ -5389,18 +5687,6 @@ function respond(success, message, extra) {
             });
         });
 
-        // ── Multi-Layer Parallax Background Orbs ──
-        const orb1 = document.querySelector('.orb-1');
-        const orb2 = document.querySelector('.orb-2');
-        const orb3 = document.querySelector('.orb-3');
-
-        window.addEventListener('scroll', () => {
-            const scrollTop = window.scrollY;
-
-            if (orb1) orb1.style.transform = `translateY(${scrollTop * 0.22}px)`;
-            if (orb2) orb2.style.transform = `translateY(${scrollTop * -0.12}px)`;
-            if (orb3) orb3.style.transform = `translateY(${scrollTop * 0.35}px) translateX(${scrollTop * 0.08}px)`;
-        }, { passive: true });
 
         // ── Interactive Tip Card Logic ──
         const tips = [
@@ -5455,194 +5741,6 @@ function respond(success, message, extra) {
         }
 
         window.nextTip = nextTip;
-        // ── Secure OTP Verification Logic ──
-        // Replace with your deployed Google Apps Script Web App URL:
-        // 1. Open https://script.google.com/ → New Project
-        // 2. Paste the code from OTP_Backend.gs (in this folder)
-        // 3. Deploy → New Deployment → Web App → "Anyone"
-        // 4. Copy the URL and paste it below
-        const API_URL = 'https://script.google.com/macros/s/AKfycbydWJkPgLhyQL-h7z4PdjdvREVH56B7pT2trlaFpXzgyoRHghl_TGXcaqN4yxZM9YaY/exec';
-
-        let currentBookId = '';
-        let currentEmail = '';
-
-        function openOTPModal(bookId, bookTitle) {
-            // If already verified, grant access immediately
-            if (localStorage.getItem('psycho_sculpt_verified') === 'true') {
-                window.location.href = 'https://psychosculpt5.blogspot.com/?m=1#';
-                return;
-            }
-            currentBookId = bookId;
-            document.getElementById('otp-book-title').textContent = bookTitle || 'Library Access';
-
-            // Ensure standard modal is closed if open
-            const standardModal = document.getElementById('bookModal');
-            if (standardModal.classList.contains('open')) {
-                standardModal.classList.remove('open');
-            }
-
-            document.getElementById('otpModal').classList.add('open');
-            document.body.style.overflow = 'hidden';
-            resetOTP();
-        }
-
-        function closeOTPModal() {
-            document.getElementById('otpModal').classList.remove('open');
-            document.body.style.overflow = '';
-        }
-
-        function resetOTP() {
-            document.getElementById('otp-step-1').style.display = 'block';
-            document.getElementById('otp-step-2').style.display = 'none';
-            document.getElementById('otp-step-3').style.display = 'none';
-            document.getElementById('otp-error').textContent = '';
-            document.getElementById('user-email').value = '';
-            document.querySelectorAll('.otp-box').forEach(b => b.value = '');
-        }
-
-        function focusNext(el) {
-            if (el.value.length === 1) {
-                let next = el.nextElementSibling;
-                if (next && next.classList.contains('otp-box')) next.focus();
-            }
-        }
-
-        const DISPOSABLE_DOMAINS = new Set([
-            'mailinator.com', 'guerrillamail.com', 'temp-mail.org', '10minutemail.com',
-            'yopmail.com', 'trashmail.com', 'maildrop.cc', 'getnada.com', 'throwaway.email',
-            'sharklasers.com', 'burnermail.io', 'tempmail.net', 'fakeinbox.com',
-            'mailnator.com', 'spambox.us', 'dispostable.com', 'mailexpire.com',
-            'mytemp.email', 'jetable.org', 'mailsac.com', 'mailcatch.com', 'e4ward.com',
-            'discard.email', 'wegwerfmail.de', 'spamgourmet.com', 'mintemail.com',
-            'guerrillamail.net', 'guerrillamail.org', 'guerrillamail.biz', 'grr.la',
-            'temp-mail.ru', '10minutemail.net', 'throwamail.com', 'yopmail.fr',
-            'yopmail.net', 'trashmail.net', 'trashmail.me', 'spambox.info', 'spambox.me',
-            'mailmetrash.com', 'maileater.com', 'spam.la', 'spam.su', 'nurfuerspam.de',
-            '0815.ru', 'armyspy.com', 'cuvox.de', 'dayrep.com', 'einrot.com', 'fleckens.hu',
-            'gustr.com', 'irish2me.com', 'jetable.com', 'kulturbetrieb.info', 'nincsmail.com',
-            'pookmail.com', 'rhyta.com', 'superrito.com', 'trashymail.com', 'veryrealemail.com'
-        ]);
-
-        async function sendOTP() {
-            const email = document.getElementById('user-email').value;
-            const btn = document.getElementById('btn-send-otp');
-            const err = document.getElementById('otp-error');
-
-            if (!email || !email.includes('@')) { err.textContent = 'Please enter a valid email.'; return; }
-
-            const domain = email.split('@')[1].toLowerCase();
-            if (DISPOSABLE_DOMAINS.has(domain)) {
-                err.textContent = 'Temporary emails are not allowed. Please use a real email address.';
-                return;
-            }
-
-            currentEmail = email;
-            err.textContent = '';
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating Secure Code...';
-            btn.disabled = true;
-
-            try {
-                // Fallback for demo mode (if API_URL is untouched)
-                if (API_URL.includes('YOUR_SCRIPT_ID')) {
-                    setTimeout(() => showOTPStep2(email, btn), 1500);
-                    return;
-                }
-
-                const res = await fetch(API_URL, {
-                    method: 'POST',
-                    body: JSON.stringify({ action: 'requestOTP', email: email }),
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' } // Apps Script CORS workaround
-                });
-                const data = await res.json();
-
-                if (data.success) {
-                    showOTPStep2(email, btn);
-                } else {
-                    err.textContent = 'Failed to send code. Try again.';
-                    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Verification Code';
-                    btn.disabled = false;
-                }
-            } catch (e) {
-                setTimeout(() => showOTPStep2(email, btn), 1500); // Demo fallback
-            }
-        }
-
-        function showOTPStep2(email, btn) {
-            btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Verification Code';
-            btn.disabled = false;
-            document.getElementById('sent-email-display').textContent = email;
-            document.getElementById('otp-step-1').style.display = 'none';
-            document.getElementById('otp-step-2').style.display = 'block';
-            document.querySelector('.otp-box').focus();
-        }
-
-        async function verifyOTP() {
-            const boxes = document.querySelectorAll('.otp-box');
-            let code = '';
-            boxes.forEach(b => code += b.value);
-
-            const btn = document.getElementById('btn-verify-otp');
-            const err = document.getElementById('otp-error');
-
-            if (code.length < 4) { err.textContent = 'Enter the complete 4-digit code.'; return; }
-
-            err.textContent = '';
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying Code...';
-            btn.disabled = true;
-
-            try {
-                // Fallback for demo mode
-                if (API_URL.includes('YOUR_SCRIPT_ID')) {
-                    setTimeout(() => grantAccess('https://psychosculpt5.blogspot.com/?m=1#', btn), 1500);
-                    return;
-                }
-
-                const res = await fetch(API_URL, {
-                    method: 'POST',
-                    body: JSON.stringify({ action: 'verifyOTP', email: currentEmail, otp: code, bookId: currentBookId }),
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-                });
-                const data = await res.json();
-
-                if (data.success && data.url) {
-                    grantAccess(data.url, btn);
-                } else {
-                    err.textContent = 'Invalid or expired code.';
-                    btn.innerHTML = '<i class="fas fa-unlock-alt"></i> Verify & Unlock Book';
-                    btn.disabled = false;
-                }
-            } catch (e) {
-                setTimeout(() => grantAccess('https://psychosculpt5.blogspot.com/?m=1#', btn), 1500); // Demo fallback
-            }
-        }
-
-        function grantAccess(url, btn) {
-            document.getElementById('otp-step-2').style.display = 'none';
-            document.getElementById('otp-step-3').style.display = 'block';
-
-            localStorage.setItem('psycho_sculpt_verified', 'true');
-            localStorage.setItem('redirectAfterOffer', btoa(url));
-            setTimeout(() => {
-                if (typeof _GK === 'function') { _GK(); }
-                else if (typeof _KB === 'function') { _KB(); }
-                else { window.location.href = url; }
-            }, 1500);
-        }
-
-        // ── openOTPFromCard: read card data attrs and open OTP modal ──
-        function openOTPFromCard(btn) {
-            // If already verified, skip OTP and go directly
-            if (localStorage.getItem('psycho_sculpt_verified') === 'true') {
-                window.location.href = 'https://psychosculpt5.blogspot.com/?m=1#';
-                return;
-            }
-            const card = btn.closest('.book-card');
-            if (!card) return;
-            const title = card.dataset.title || 'Library Access';
-            const id = 'book_' + title.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase();
-            openOTPModal(id, title);
-        }
-
         // ── Mobile hamburger toggle ──
         function toggleMobileMenu() {
             document.querySelector('.nav-links').classList.toggle('active');
@@ -5656,10 +5754,19 @@ function respond(success, message, extra) {
 
         // ── Category auto-filter ──
         function applyFilter(filter) {
+            activeCategoryFilter = null;
             const pills = document.querySelectorAll('.pill');
             pills.forEach(p => {
                 p.classList.toggle('active', p.dataset.filter === filter);
             });
+            filterCards();
+            document.getElementById('books').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ── Topic card filter (exact category match) ──
+        function applyCategoryFilter(category) {
+            activeCategoryFilter = category;
+            document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
             filterCards();
             document.getElementById('books').scrollIntoView({ behavior: 'smooth' });
         }
@@ -5694,30 +5801,78 @@ function respond(success, message, extra) {
             }, { passive: true });
         }
 
+        // ── Overdrive Precision Cursor ──
+        if (window.matchMedia('(pointer: fine)').matches) {
+            const cursor = document.getElementById('siteCursor');
+            const dot = document.getElementById('siteCursorDot');
+            if (cursor && dot) {
+                let mouseX = -100, mouseY = -100;
+                let curX = -100, curY = -100;
+                let cursorVisible = false;
+
+                window.addEventListener('mousemove', (e) => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                    dot.style.left = `${mouseX}px`;
+                    dot.style.top = `${mouseY}px`;
+
+                    if (!cursorVisible) {
+                        cursor.style.opacity = '1';
+                        dot.style.opacity = '1';
+                        cursorVisible = true;
+                    }
+                }, { passive: true });
+
+                document.addEventListener('mouseleave', () => {
+                    cursor.style.opacity = '0';
+                    dot.style.opacity = '0';
+                    cursorVisible = false;
+                });
+
+                function renderCursor() {
+                    curX += (mouseX - curX) * 0.18;
+                    curY += (mouseY - curY) * 0.18;
+                    cursor.style.left = `${curX}px`;
+                    cursor.style.top = `${curY}px`;
+                    requestAnimationFrame(renderCursor);
+                }
+                requestAnimationFrame(renderCursor);
+
+                // Hover triggers for interactive elements
+                const interactiveTargets = document.querySelectorAll(
+                    'a, button, .pill, .book-card, .faq-item, .cat-card, input, select'
+                );
+                interactiveTargets.forEach(el => {
+                    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+                    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+                });
+
+                window.addEventListener('mousedown', () => cursor.classList.add('active'));
+                window.addEventListener('mouseup', () => cursor.classList.remove('active'));
+            }
+        }
+
         // Expose functions globally
-        window.openOTPModal = openOTPModal;
-        window.closeOTPModal = closeOTPModal;
-        window.sendOTP = sendOTP;
-        window.verifyOTP = verifyOTP;
-        window.resetOTP = resetOTP;
-        window.focusNext = focusNext;
-        window.openOTPFromCard = openOTPFromCard;
         window.toggleMobileMenu = toggleMobileMenu;
         window.applyFilter = applyFilter;
+        window.applyCategoryFilter = applyCategoryFilter;
     </script>
 
     <!-- MOBILE STICKY CONVERSION BAR (Core Web Vitals & CRO) -->
     <div class="mobile-sticky-bar" id="mobileStickyBar">
         <div class="mobile-sticky-info">
             <span class="mobile-sticky-title">Dark Psychology Library</span>
-            <span class="mobile-sticky-sub">50+ Books · Free Digital Access</span>
+            <span class="mobile-sticky-sub">21 Books · Free Digital Access</span>
         </div>
         <a href="#books" class="mobile-sticky-btn">
             <i class="fas fa-layer-group"></i> Browse Library
         </a>
     </div>
 
+    <!-- PRECISION FLUID CURSOR (Overdrive) -->
+    <div class="site-cursor" id="siteCursor" aria-hidden="true"></div>
+    <div class="site-cursor-dot" id="siteCursorDot" aria-hidden="true"></div>
+
 </body>
 
 </html>
-
