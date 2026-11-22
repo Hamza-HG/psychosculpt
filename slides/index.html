@@ -52,8 +52,32 @@ body{
   -moz-osx-font-smoothing: grayscale;
   font-family: "DM Sans", system-ui, sans-serif;
 }
-@media (pointer:fine){
-  html,body,a,button{cursor:none}
+html, body {
+  cursor: default;
+}
+.shelf {
+  cursor: grab;
+}
+.shelf:active,
+.shelf.grabbing,
+body.grabbing,
+body.grabbing * {
+  cursor: grabbing !important;
+}
+.face.sp,
+.face.cv {
+  cursor: pointer;
+}
+button,
+a,
+.arrow,
+.timeline,
+.tl-hit,
+.tl-dot,
+.play,
+.btn,
+.d-close {
+  cursor: pointer;
 }
 
 .lbl{
@@ -625,6 +649,8 @@ body{
   font-weight: 600;
   letter-spacing: .08em;
   transition: box-shadow .25s, transform .2s;
+  cursor: pointer;
+  outline: none;
 }
 .d-btn:hover{
   box-shadow: 0 6px 24px rgba(220, 0, 0, .6);
@@ -748,7 +774,7 @@ body{
       <div class="dline"><span class="dtext d-meta" id="dMeta"></span></div>
       <div class="dline"><span class="dtext d-syn" id="dSyn"></span></div>
       <div class="dline"><span class="dtext d-credit">From the Dark Psychology collection.</span></div>
-      <div class="dline"><a class="d-btn lbl" id="dView" href="../bookshop.html#books">VIEW BOOK</a></div>
+      <div class="dline"><button type="button" class="d-btn lbl" id="dView">VIEW BOOK</button></div>
     </div>
     <div class="d-right">
       <svg id="poster" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -1448,6 +1474,36 @@ timeline.addEventListener('click', (e) => {
 });
 
 $('closeDetail').addEventListener('click', closeDetail);
+
+const dViewBtn = $('dView');
+if (dViewBtn) {
+  dViewBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const i = mod(Math.round(s), N);
+    const b = BOOKS[i];
+    const title = b ? b.title : ($('dTitle') ? $('dTitle').textContent.trim() : '');
+
+    // 1. Try direct parent call
+    try {
+      if (window.parent && window.parent !== window && typeof window.parent.openBookFrom3DShelf === 'function') {
+        window.parent.openBookFrom3DShelf(title);
+        return;
+      }
+    } catch (err) {}
+
+    // 2. Try postMessage across frames (works under file:// and cross-origin)
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'OPEN_BOOK_MODAL', title: title }, '*');
+        return;
+      }
+    } catch (err) {}
+
+    // 3. Standalone fallback
+    window.location.href = '../bookshop.html#books';
+  });
+}
 document.querySelectorAll('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
 
 let resizeTimer = 0;

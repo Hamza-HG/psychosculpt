@@ -3974,7 +3974,7 @@
         style="width: 100%; position: relative; background: #060606; padding: 0; margin: 0;">
         <div
             style="position: relative; width: 100%; height: clamp(660px, 80vh, 850px); background: #060606; overflow: hidden;">
-            <iframe src="slides/index.html"
+            <iframe id="shelf3dIframe" src="slides/index.html"
                 style="width: 100%; height: 100%; border: none; display: block; background: #060606;" loading="lazy"
                 title="Dark Psychology 3D Shelf"></iframe>
         </div>
@@ -5465,6 +5465,123 @@
         // Expose globally
         window.openBookModal = openBookModal;
         window.closeBookModal = closeBookModal;
+
+        // ── 3D Shelf "View Book" Bridge: opens the book detail card modal directly ──
+        function openBookFrom3DShelf(title) {
+            const norm = s => (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+            const cleanTarget = norm(title);
+            const allCards = Array.from(document.querySelectorAll('.book-card'));
+            let matchedCard = null;
+
+            if (cleanTarget) {
+                // 1. Exact or prefix match on dataset.title
+                matchedCard = allCards.find(card => {
+                    const ct = norm(card.dataset.title || '');
+                    return ct === cleanTarget || ct.startsWith(cleanTarget) || cleanTarget.startsWith(ct);
+                });
+
+                // 2. Substring match on dataset.title
+                if (!matchedCard) {
+                    matchedCard = allCards.find(card => {
+                        const ct = norm(card.dataset.title || '');
+                        return ct.includes(cleanTarget) || (cleanTarget.length > 7 && cleanTarget.includes(ct));
+                    });
+                }
+
+                // 3. Match against inner .book-title text
+                if (!matchedCard) {
+                    matchedCard = allCards.find(card => {
+                        const titleEl = card.querySelector('.book-title');
+                        const ct = norm(titleEl ? titleEl.textContent : '');
+                        return ct.includes(cleanTarget) || cleanTarget.includes(ct);
+                    });
+                }
+            }
+
+            if (!matchedCard && allCards.length > 0) {
+                matchedCard = allCards[0];
+            }
+
+            if (matchedCard && typeof openBookModal === 'function') {
+                openBookModal(matchedCard);
+            }
+        }
+        window.openBookFrom3DShelf = openBookFrom3DShelf;
+
+        function setup3DShelfBridge() {
+            const iframe = document.querySelector('#shelf-3d iframe');
+            if (!iframe) return;
+
+            function bindIframeEvents() {
+                try {
+                    const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
+                    if (!doc) return;
+
+                    const dView = doc.getElementById('dView');
+                    if (dView) {
+                        dView.removeAttribute('href');
+                        dView.setAttribute('role', 'button');
+                        dView.style.cursor = 'pointer';
+                    }
+
+                    doc.removeEventListener('click', handleIframeClick, true);
+                    doc.addEventListener('click', handleIframeClick, true);
+                } catch (err) {
+                    // Handled gracefully if browser security restricts iframe access
+                }
+            }
+
+            function handleIframeClick(e) {
+                const btn = e.target.closest('#dView, .d-btn');
+                if (btn) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
+                    const win = iframe.contentWindow;
+
+                    let title = '';
+                    const dTitleEl = doc ? doc.getElementById('dTitle') : null;
+                    if (dTitleEl && dTitleEl.textContent) {
+                        title = dTitleEl.textContent.trim();
+                    }
+
+                    if (!title && win && win.BOOKS && typeof win.mod === 'function' && typeof win.s !== 'undefined') {
+                        const idx = win.mod(Math.round(win.s), win.BOOKS.length);
+                        if (win.BOOKS[idx] && win.BOOKS[idx].title) {
+                            title = win.BOOKS[idx].title;
+                        }
+                    }
+
+                    openBookFrom3DShelf(title);
+                }
+            }
+
+            iframe.addEventListener('load', bindIframeEvents);
+            if (iframe.contentDocument && iframe.contentDocument.readyState !== 'loading') {
+                bindIframeEvents();
+            }
+
+            let attempts = 0;
+            const interval = setInterval(() => {
+                attempts++;
+                bindIframeEvents();
+                if (attempts > 12) clearInterval(interval);
+            }, 500);
+        }
+
+        setup3DShelfBridge();
+
+        // Listen for postMessage in case the 3D shelf posts events
+        window.addEventListener('message', (e) => {
+            if (e.data) {
+                if (typeof e.data === 'string' && e.data.startsWith('OPEN_BOOK:')) {
+                    openBookFrom3DShelf(e.data.replace('OPEN_BOOK:', ''));
+                } else if (e.data.type === 'VIEW_BOOK_3D' || e.data.type === 'OPEN_BOOK_MODAL') {
+                    openBookFrom3DShelf(e.data.title || e.data.id || '');
+                }
+            }
+        });
 
         // ── 3D tilt & sheen on book cards ──
         cards.forEach(card => {
