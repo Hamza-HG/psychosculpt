@@ -46,6 +46,9 @@
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="Duality of Mind and Knowledge.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="Duality of Mind and Knowledge.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="Duality of Mind and Knowledge.png">
 
     <style>
         :root {
@@ -63,6 +66,8 @@
             --surface-2: #211e1b;
             --border: rgba(239, 233, 222, 0.08);
             --border-hot: rgba(160, 40, 40, 0.45);
+            --rule: rgba(239, 233, 222, 0.14);
+            --rule-strong: rgba(239, 233, 222, 0.24);
             --text: #efe9de;
             --text-muted: #aaa398;
             --text-dim: #7b7266;
@@ -155,9 +160,18 @@
         }
 
         .preloader-logo {
-            font-size: 1.8rem;
-            color: var(--text-muted);
             margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preloader-logo img {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+            opacity: 0.85;
+            filter: drop-shadow(0 0 12px rgba(163, 34, 34, 0.5));
         }
 
         .preloader-bar-wrap {
@@ -332,22 +346,24 @@
         }
 
         .logo-icon {
-            width: 32px;
-            height: 32px;
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            color: var(--text-muted);
-            transition: border-color 0.2s ease, color 0.2s ease;
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
         }
 
         .logo:hover .logo-icon {
-            border-color: rgba(239, 233, 222, 0.2);
-            color: var(--text);
+            opacity: 0.9;
+            transform: scale(1.06);
         }
 
         .logo-text {
@@ -1326,104 +1342,604 @@
             letter-spacing: 0.05em;
         }
 
-        /* ── FEATURED BANNER ── */
+        /* ── FEATURED BANNER (EDITOR'S PICK) ── */
         .featured-banner {
-            background: linear-gradient(135deg, var(--bg-2) 0%, rgba(80, 0, 0, 0.3) 50%, var(--bg-2) 100%);
-            border: 1px solid var(--border-hot);
-            border-radius: 8px;
-            padding: 48px 56px;
-            margin: 0 auto 100px;
+            background:
+                radial-gradient(ellipse 480px 380px at 16% 50%, rgba(160, 24, 24, 0.22) 0%, rgba(42, 8, 8, 0.42) 50%, transparent 80%),
+                linear-gradient(135deg, #181513 0%, #110f0e 55%, #0e0d0c 100%);
+            border: 1px solid rgba(175, 38, 38, 0.45);
+            border-radius: 12px;
+            padding: 48px 52px;
+            margin: 0 auto 90px;
             max-width: 1400px;
             display: grid;
-            grid-template-columns: auto 1fr auto;
+            grid-template-columns: 210px 1fr 220px;
             gap: 48px;
             align-items: center;
             position: relative;
             overflow: hidden;
+            box-shadow:
+                inset 0 1px 0 rgba(239, 233, 222, 0.1),
+                inset 0 0 60px rgba(115, 19, 19, 0.15),
+                0 24px 70px -15px rgba(0, 0, 0, 0.8);
+            transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .featured-banner:hover {
+            border-color: rgba(210, 50, 50, 0.6);
+            box-shadow:
+                inset 0 1px 0 rgba(239, 233, 222, 0.14),
+                inset 0 0 70px rgba(138, 20, 20, 0.22),
+                0 32px 80px -15px rgba(0, 0, 0, 0.85),
+                0 0 35px rgba(180, 25, 25, 0.18);
+        }
+
+        /* Interactive Soft Cursor Border Glow & Spotlight */
+        .featured-card-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            padding: 1px;
+            background: radial-gradient(420px circle at var(--feat-mouse-x, 50%) var(--feat-mouse-y, 50%), rgba(235, 60, 60, 0.72) 0%, rgba(180, 25, 25, 0.28) 35%, transparent 68%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1;
+        }
+
+        .featured-banner:hover .featured-card-glow {
+            opacity: 1;
+        }
+
+        .featured-ambient-spotlight {
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            background: radial-gradient(520px circle at var(--feat-mouse-x, 50%) var(--feat-mouse-y, 50%), rgba(190, 30, 30, 0.14) 0%, rgba(80, 10, 10, 0.05) 45%, transparent 70%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 0;
+        }
+
+        .featured-banner:hover .featured-ambient-spotlight {
+            opacity: 1;
         }
 
         .featured-banner::before {
-            content: 'FEATURED';
+            content: 'CURATOR\'S EDITION // PS-2026';
             position: absolute;
             top: 20px;
-            right: 30px;
+            right: 28px;
             font-family: 'DM Mono', monospace;
-            font-size: 0.6rem;
-            letter-spacing: 0.2em;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
             color: var(--gold);
-            border: 1px solid var(--gold);
-            padding: 3px 8px;
-            border-radius: 2px;
+            border: 1px solid rgba(194, 157, 71, 0.4);
+            background: rgba(194, 157, 71, 0.06);
+            padding: 4px 10px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            z-index: 3;
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .featured-banner:hover::before {
+            border-color: rgba(194, 157, 71, 0.6);
+            background: rgba(194, 157, 71, 0.12);
         }
 
         .featured-banner::after {
             content: '';
             position: absolute;
-            top: -60px;
-            right: -60px;
-            width: 250px;
-            height: 250px;
-            background: radial-gradient(circle, rgba(180, 0, 0, 0.12), transparent 70%);
+            top: -90px;
+            right: -90px;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(160, 25, 25, 0.16) 0%, transparent 70%);
             pointer-events: none;
+            z-index: 0;
         }
 
+        /* 3D Book Wrap & Dramatic Crimson Ambient Stage */
         .featured-img-3d-wrap {
-            width: 130px;
-            height: 185px;
+            position: relative;
+            width: 200px;
+            height: 290px;
             perspective: 1200px;
+            perspective-origin: 50% 50%;
             transform-style: preserve-3d;
             flex-shrink: 0;
+            margin: 0 auto;
+            z-index: 2;
+        }
+
+        .featured-ambient-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300px;
+            height: 380px;
+            transform: translate(calc(-50% + var(--feat-glow-dx, 0px)), calc(-50% + var(--feat-glow-dy, 0px))) translateZ(-40px);
+            background: radial-gradient(ellipse 65% 65% at 50% 50%, rgba(200, 26, 26, 0.46) 0%, rgba(138, 20, 20, 0.26) 45%, rgba(42, 8, 8, 0.06) 75%, transparent 100%);
+            filter: blur(28px);
+            pointer-events: none;
+            z-index: 0;
+            transition: opacity 0.5s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .featured-pedestal-shadow {
+            position: absolute;
+            bottom: -22px;
+            left: 0;
+            width: 100%;
+            height: 34px;
+            background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0, 0, 0, 0.95) 0%, rgba(28, 4, 4, 0.6) 45%, transparent 80%);
+            filter: blur(8px);
+            transform: rotateX(80deg) translateZ(-15px) translate(calc(var(--feat-glow-dx, 0px) * -0.5), calc(var(--feat-glow-dy, 0px) * -0.5));
+            pointer-events: none;
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
         }
 
         .featured-book-3d {
             width: 100%;
             height: 100%;
             transform-style: preserve-3d;
-            transform: rotateY(-20deg) rotateX(15deg) rotateZ(-3deg);
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: rotateY(calc(var(--feat-base-ry, -18deg) + var(--feat-mouse-ry, 0deg)))
+                       rotateX(calc(var(--feat-base-rx, 7deg) + var(--feat-mouse-rx, 0deg)))
+                       rotateZ(-1.5deg)
+                       scale(var(--feat-scale, 1));
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            z-index: 2;
+            will-change: transform;
         }
 
         .featured-img-3d-wrap:hover .featured-book-3d {
-            transform: rotateY(15deg) rotateX(10deg) rotateZ(0deg) scale(1.08);
+            --feat-scale: 1.05;
         }
 
-        .featured-meta .tag {
+        .featured-img-3d-wrap:hover .featured-ambient-glow {
+            opacity: 1.35;
+            filter: blur(32px);
+        }
+
+        .featured-img-3d-wrap:hover .featured-pedestal-shadow {
+            opacity: 0.9;
+        }
+
+        /* 3D Book Crimson Rim & Readability Enhancements */
+        .featured-book-3d .book-3d-front {
+            transform: translateZ(12px) rotateY(calc(var(--book-cover-open, 0deg) + var(--book-hover-open, 0deg)));
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow:
+                inset 2px 0 6px rgba(255, 120, 120, 0.22),
+                inset -3px 0 8px rgba(0, 0, 0, 0.55),
+                0 18px 40px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Gentle cover opening on hover */
+        .featured-img-3d-wrap:hover .featured-book-3d .book-3d-front {
+            --book-hover-open: -18deg;
+            box-shadow:
+                inset 2px 0 8px rgba(255, 140, 140, 0.32),
+                inset -4px 0 12px rgba(0, 0, 0, 0.65),
+                0 24px 50px rgba(0, 0, 0, 0.75),
+                0 0 25px rgba(200, 30, 30, 0.25);
+        }
+                inset -3px 0 8px rgba(0, 0, 0, 0.55),
+                0 18px 40px rgba(0, 0, 0, 0.65);
+        }
+
+        .featured-cover-sheen {
+            position: absolute;
+            inset: 0;
+            z-index: 6;
+            pointer-events: none;
+            border-radius: 2px 5px 5px 2px;
+            background: linear-gradient(130deg, rgba(255, 255, 255, 0.16) 0%, rgba(220, 40, 40, 0.12) 30%, transparent 62%);
+            box-shadow: inset 0 0 0 1px rgba(255, 100, 100, 0.18);
+        }
+
+        .featured-book-3d .book-3d-spine {
+            background: linear-gradient(180deg, #440a0a 0%, #240505 50%, #120202 100%);
+            border-left: 1px solid rgba(255, 130, 130, 0.35);
+            box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.95), inset -2px 0 4px rgba(200, 30, 30, 0.3);
+        }
+
+        .featured-book-3d .book-3d-pages-right {
+            background: #ede6d8;
+            box-shadow: inset 10px 0 16px rgba(50, 5, 5, 0.22);
+        }
+
+        /* ── FEATURED METADATA & TYPOGRAPHY ── */
+        .featured-meta {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-eyebrow-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .featured-editorial-badge {
             font-family: 'DM Mono', monospace;
-            font-size: 0.65rem;
-            letter-spacing: 0.15em;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: var(--red-400);
-            display: block;
-            margin-bottom: 10px;
+            color: var(--gold-light);
+            background: rgba(194, 157, 71, 0.12);
+            border: 1px solid rgba(194, 157, 71, 0.35);
+            padding: 4px 10px;
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .featured-edition-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            color: var(--text-dim);
+            text-transform: uppercase;
         }
 
         .featured-title {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 2rem;
+            font-size: clamp(2rem, 3.2vw, 2.75rem);
             font-weight: 600;
             color: var(--text);
-            line-height: 1.2;
-            margin-bottom: 12px;
+            line-height: 1.12;
+            letter-spacing: -0.01em;
+            margin: 0 0 8px;
         }
 
-        .featured-author {
-            font-size: 0.85rem;
+        .featured-byline {
+            font-size: 0.92rem;
             color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
             margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .featured-by {
+            font-style: italic;
+            color: var(--text-dim);
+        }
+
+        .featured-author-name {
+            font-weight: 600;
+            color: #f7f3ea;
+        }
+
+        .featured-meta-sep {
+            color: rgba(239, 233, 222, 0.2);
+            font-family: 'DM Mono', monospace;
+        }
+
+        .featured-series {
+            color: var(--text-muted);
+            font-size: 0.86rem;
+        }
+
+        /* Metadata Tag Cluster */
+        .featured-tags-cluster {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .feat-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            background: rgba(239, 233, 222, 0.04);
+            border: 1px solid rgba(239, 233, 222, 0.1);
+            padding: 5px 11px;
+            border-radius: 4px;
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.2s ease,
+                        background 0.2s ease,
+                        color 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .feat-tag:hover {
+            border-color: rgba(214, 97, 97, 0.45);
+            background: rgba(214, 97, 97, 0.1);
+            color: var(--text);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .feat-tag i {
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .feat-tag:hover i {
+            transform: scale(1.18);
+        }
+
+        .feat-tag-gold {
+            border-color: rgba(194, 157, 71, 0.35);
+            background: rgba(194, 157, 71, 0.08);
+            color: var(--gold-light);
+        }
+
+        .feat-tag-gold:hover {
+            border-color: rgba(223, 188, 98, 0.6);
+            background: rgba(194, 157, 71, 0.15);
+            box-shadow: 0 4px 12px rgba(194, 157, 71, 0.2);
+        }
+
+        .feat-tag-accent {
+            border-color: rgba(163, 34, 34, 0.4);
+            background: rgba(163, 34, 34, 0.1);
+            color: var(--red-300);
+        }
+
+        .feat-tag-accent:hover {
+            border-color: rgba(214, 60, 60, 0.6);
+            background: rgba(163, 34, 34, 0.2);
+            box-shadow: 0 4px 12px rgba(163, 34, 34, 0.25);
         }
 
         .featured-desc {
-            font-size: 0.88rem;
-            color: var(--text-dim);
+            font-size: 0.92rem;
+            color: #b8b1a5;
             line-height: 1.7;
-            max-width: 500px;
+            max-width: 620px;
+            margin: 0;
         }
 
+        /* ── FEATURED ACTIONS: COHESIVE TACTILE CONTROLS ── */
         .featured-actions {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
             flex-shrink: 0;
+            width: 220px;
+            z-index: 2;
+        }
+
+        .btn-featured-dl,
+        .btn-featured-view {
+            width: 100%;
+            padding: 13px 18px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            cursor: pointer;
+            text-align: left;
+            position: relative;
+            outline: none;
+            user-select: none;
+            overflow: hidden;
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.2s ease,
+                        background 0.2s ease;
+        }
+
+        /* Subtle Shimmer Sheen Micro-interaction */
+        .btn-featured-dl::after,
+        .btn-featured-view::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -130%;
+            width: 80%;
+            height: 100%;
+            transform: skewX(-24deg);
+            pointer-events: none;
+            transition: left 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-featured-dl::after {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+        }
+
+        .btn-featured-view::after {
+            background: linear-gradient(90deg, transparent, rgba(223, 188, 98, 0.16), transparent);
+        }
+
+        .btn-featured-dl:hover::after,
+        .btn-featured-view:hover::after {
+            left: 170%;
+        }
+
+        /* Tactile Crimson Primary Button */
+        .btn-featured-dl {
+            background: linear-gradient(180deg, #a32020 0%, #781313 100%);
+            border: 1px solid #d63c3c;
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.28),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+                0 6px 18px rgba(115, 19, 19, 0.48),
+                0 2px 4px rgba(0, 0, 0, 0.6);
+            color: #ffffff;
+        }
+
+        .btn-featured-dl:hover {
+            background: linear-gradient(180deg, #be2626 0%, #8c1616 100%);
+            border-color: #f25252;
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.38),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+                0 12px 28px rgba(163, 34, 34, 0.65),
+                0 3px 6px rgba(0, 0, 0, 0.7);
+            transform: translateY(-2.5px);
+            color: #ffffff;
+        }
+
+        .btn-featured-dl:active {
+            transform: translateY(1.5px) scale(0.985);
+            box-shadow:
+                inset 0 2px 5px rgba(0, 0, 0, 0.65),
+                0 2px 5px rgba(115, 19, 19, 0.35);
+            transition: transform 0.06s ease, box-shadow 0.06s ease;
+        }
+
+        .btn-featured-dl:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--red-400);
+        }
+
+        /* Tactile Obsidian Secondary Button */
+        .btn-featured-view {
+            background: linear-gradient(180deg, #24201d 0%, #171513 100%);
+            border: 1px solid rgba(239, 233, 222, 0.16);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+                0 4px 14px rgba(0, 0, 0, 0.5),
+                0 1px 3px rgba(0, 0, 0, 0.6);
+            color: #efe9de;
+        }
+
+        .btn-featured-view:hover {
+            background: linear-gradient(180deg, #2e2824 0%, #1f1b18 100%);
+            border-color: rgba(194, 157, 71, 0.55);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.18),
+                0 10px 26px rgba(0, 0, 0, 0.65),
+                0 0 22px rgba(194, 157, 71, 0.22);
+            transform: translateY(-2.5px);
+            color: #ffffff;
+        }
+
+        .btn-featured-view:active {
+            transform: translateY(1.5px) scale(0.985);
+            box-shadow:
+                inset 0 2px 5px rgba(0, 0, 0, 0.7),
+                0 1px 3px rgba(0, 0, 0, 0.5);
+            transition: transform 0.06s ease, box-shadow 0.06s ease;
+        }
+
+        .btn-featured-view:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--gold);
+        }
+
+        /* Micro Typography & Icon Feedback inside Tactile Buttons */
+        .btn-feat-icon {
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            flex-shrink: 0;
+        }
+
+        .btn-feat-icon i {
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-featured-dl:hover .btn-feat-icon i {
+            transform: translateY(2.5px);
+        }
+
+        .btn-featured-view:hover .btn-feat-icon i {
+            transform: rotate(-8deg) scale(1.1);
+        }
+
+        .btn-featured-dl .btn-feat-icon {
+            color: rgba(255, 255, 255, 0.95);
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+        }
+
+        .btn-featured-view .btn-feat-icon {
+            color: var(--gold-light);
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+        }
+
+        .btn-feat-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            line-height: 1.2;
+        }
+
+        .btn-feat-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.94rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            color: inherit;
+        }
+
+        .btn-feat-subtitle {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.64rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .btn-featured-dl .btn-feat-subtitle {
+            color: rgba(255, 235, 235, 0.78);
+        }
+
+        /* Tactile Click Ripple Effect */
+        .btn-feat-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 70%);
+            transform: scale(0);
+            animation: featRippleAnim 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @keyframes featRippleAnim {
+            to {
+                transform: scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Reduced Motion Alternative */
+        @media (prefers-reduced-motion: reduce) {
+            .featured-banner,
+            .featured-book-3d,
+            .featured-book-3d .book-3d-front,
+            .featured-ambient-glow,
+            .featured-pedestal-shadow,
+            .btn-featured-dl,
+            .btn-featured-view,
+            .btn-feat-icon i,
+            .feat-tag {
+                transition: none !important;
+                transform: none !important;
+                animation: none !important;
+            }
+            .featured-card-glow,
+            .featured-ambient-spotlight,
+            .btn-featured-dl::after,
+            .btn-featured-view::after {
+                display: none !important;
+            }
         }
 
         /* ── BOOKS GRID ── */
@@ -1738,119 +2254,316 @@
             color: var(--text);
         }
 
-        /* ── CATEGORIES SECTION ── */
+        /* ── CATEGORIES: SUBJECT INDEX ── */
         .categories-section {
             padding: 100px 40px;
             background: linear-gradient(180deg, transparent, rgba(80, 0, 0, 0.05), transparent);
         }
 
-        .categories-grid {
+        .cat-index-head {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--rule);
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 32px;
+        }
+
+        .cat-index-meta {
+            flex: none;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .cat-index-meta span {
+            display: block;
+            width: 26px;
+            height: 1px;
+            background: var(--rule-strong);
+        }
+
+        .cat-index {
             max-width: 1400px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 16px;
+            grid-template-columns: 1fr 1fr;
         }
 
-        .cat-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 28px 24px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-            text-decoration: none;
-            display: block;
-            perspective: 800px;
-            transform-style: preserve-3d;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cat-card:hover {
-            border-color: var(--border-hot);
-            background: rgba(80, 0, 0, 0.12);
-            transform: translateY(-5px) rotateY(10deg) rotateX(5deg);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(139, 0, 0, 0.15);
-        }
-
-        /* Border trace shimmer overlay on card hover */
-        .cat-card::before {
-            content: '';
-            position: absolute;
-            inset: -1px;
-            background: linear-gradient(90deg, transparent, var(--red-500), transparent);
-            background-size: 200% auto;
-            border-radius: 6px;
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .cat-card:hover::before {
-            opacity: 1;
-            animation: border-trace 2s linear infinite;
-        }
-
-        @keyframes border-trace {
-            0% {
-                background-position: 200% center;
-            }
-
-            100% {
-                background-position: -200% center;
-            }
-        }
-
-        .cat-icon {
+        .cat-row {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 16px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, rgba(212, 0, 0, 0.08), rgba(139, 0, 0, 0.03));
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            box-shadow: inset 0 0 15px rgba(139, 0, 0, 0.1), 0 8px 20px rgba(0, 0, 0, 0.3);
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-            transform: translateZ(10px);
+            align-items: baseline;
+            gap: 16px;
+            min-height: 86px;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: inherit;
+            transition: background 0.4s ease;
         }
 
-        .cat-card:hover .cat-icon {
-            background: linear-gradient(135deg, rgba(212, 0, 0, 0.15), rgba(139, 0, 0, 0.08));
-            border-color: rgba(212, 0, 0, 0.25);
-            box-shadow: inset 0 0 25px rgba(212, 0, 0, 0.15), 0 12px 25px rgba(0, 0, 0, 0.5);
-            transform: translateZ(25px) scale(1.05);
+        .cat-row:nth-child(odd) {
+            padding-right: 48px;
+            border-right: 1px solid var(--border);
         }
 
-        .cat-icon i {
-            font-size: 1.6rem;
-            background: linear-gradient(135deg, var(--red-400), var(--red-600));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 8px rgba(212, 0, 0, 0.4));
-            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+        .cat-row:nth-child(even) {
+            padding-left: 48px;
         }
 
-        .cat-card:hover .cat-icon i {
-            transform: scale(1.15) rotateY(15deg);
-            filter: drop-shadow(0 4px 15px rgba(212, 0, 0, 0.7));
+        .cat-row:hover,
+        .cat-row:focus-visible {
+            background: linear-gradient(90deg, rgba(163, 34, 34, 0.08), rgba(163, 34, 34, 0.015) 65%, transparent);
+        }
+
+        .cat-row:focus-visible,
+        .cat-request:focus-visible {
+            outline: 2px solid var(--red-400);
+            outline-offset: -2px;
+        }
+
+        .cat-code {
+            flex: none;
+            width: 44px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            transition: color 0.35s ease;
+        }
+
+        .cat-code::after {
+            content: '';
+            display: inline-block;
+            width: 1px;
+            height: 12px;
+            margin-left: 10px;
+            vertical-align: -1px;
+            background: var(--rule);
+            transition: background 0.35s ease;
         }
 
         .cat-name {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.1rem;
-            font-weight: 600;
+            font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+            font-weight: 500;
+            line-height: 1.15;
             color: var(--text);
-            margin-bottom: 6px;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+        }
+
+        .cat-leader {
+            flex: 1 1 auto;
+            min-width: 16px;
+            font-size: 1rem;
+            line-height: 1;
+            border-bottom: 1px dotted rgba(239, 233, 222, 0.2);
+            transform: translateY(-3px);
+            transition: border-color 0.35s ease;
         }
 
         .cat-count {
-            font-size: 0.72rem;
-            color: var(--text-dim);
+            flex: none;
             font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            transition: color 0.3s ease;
+        }
+
+        .cat-arrow {
+            flex: none;
+            align-self: center;
+            width: 18px;
+            height: 18px;
+            color: var(--text-muted);
+            opacity: 0.32;
+            transform: translateX(-4px);
+            transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s ease;
+        }
+
+        .cat-row:hover .cat-name,
+        .cat-row:focus-visible .cat-name {
+            transform: translateX(5px);
+        }
+
+        .cat-row:hover .cat-count,
+        .cat-row:focus-visible .cat-count {
+            color: var(--text);
+        }
+
+        .cat-row:hover .cat-code,
+        .cat-row:focus-visible .cat-code,
+        .cat-row:hover .cat-arrow,
+        .cat-row:focus-visible .cat-arrow {
+            color: var(--red-400);
+        }
+
+        .cat-row:hover .cat-code::after,
+        .cat-row:focus-visible .cat-code::after {
+            background: rgba(194, 59, 59, 0.55);
+        }
+
+        .cat-row:hover .cat-arrow,
+        .cat-row:focus-visible .cat-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .cat-row:hover .cat-leader,
+        .cat-row:focus-visible .cat-leader {
+            border-color: rgba(194, 59, 59, 0.5);
+        }
+
+        .cat-request {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            padding: 26px 0 28px;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: inherit;
+            transition: background 0.4s ease;
+        }
+
+        .cat-request:hover,
+        .cat-request:focus-visible {
+            background: linear-gradient(90deg, rgba(163, 34, 34, 0.08), rgba(163, 34, 34, 0.015) 65%, transparent);
+        }
+
+        .cat-mark {
+            flex: none;
+            width: 44px;
+            height: 13px;
+            align-self: center;
+            position: relative;
+        }
+
+        .cat-mark::before,
+        .cat-mark::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 50%;
+            background: var(--red-400);
+            transition: background 0.35s ease;
+        }
+
+        .cat-mark::before {
+            width: 13px;
+            height: 1px;
+            transform: translateY(-50%);
+        }
+
+        .cat-mark::after {
+            width: 1px;
+            height: 13px;
+            left: 12px;
+            transform: translate(-50%, -50%);
+        }
+
+        .cat-request .cat-name {
+            font-style: italic;
+            font-size: clamp(1.1rem, 1.3vw, 1.3rem);
+        }
+
+        .cat-note {
+            flex: none;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .cat-request .cat-arrow {
+            opacity: 0.55;
+            transform: translateX(0);
+        }
+
+        .cat-request:hover .cat-name,
+        .cat-request:focus-visible .cat-name {
+            transform: translateX(5px);
+        }
+
+        .cat-request:hover .cat-arrow,
+        .cat-request:focus-visible .cat-arrow {
+            opacity: 1;
+            color: var(--red-400);
+            transform: translateX(4px);
+        }
+
+        .cat-request:hover .cat-leader,
+        .cat-request:focus-visible .cat-leader {
+            border-color: rgba(194, 59, 59, 0.5);
+        }
+
+        .cat-request:hover .cat-note,
+        .cat-request:focus-visible .cat-note {
+            color: var(--text);
+        }
+
+        @media (max-width: 900px) {
+            .cat-index {
+                grid-template-columns: 1fr;
+            }
+
+            .cat-row:nth-child(odd) {
+                padding-right: 0;
+                border-right: 0;
+            }
+
+            .cat-row:nth-child(even) {
+                padding-left: 0;
+            }
+
+            .cat-row {
+                min-height: 72px;
+                padding: 18px 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cat-row,
+            .cat-name,
+            .cat-arrow,
+            .cat-leader,
+            .cat-code,
+            .cat-count,
+            .cat-note,
+            .cat-mark::before,
+            .cat-mark::after {
+                transition: none;
+            }
+
+            .cat-row:hover .cat-name,
+            .cat-row:focus-visible .cat-name,
+            .cat-request:hover .cat-name,
+            .cat-request:focus-visible .cat-name {
+                transform: none;
+            }
+
+            .cat-row:hover .cat-arrow,
+            .cat-row:focus-visible .cat-arrow,
+            .cat-request:hover .cat-arrow,
+            .cat-request:focus-visible .cat-arrow {
+                transform: none;
+            }
         }
 
         /* ── TRUST STRIP ── */
@@ -2112,6 +2825,27 @@
             font-size: 1.5rem;
             margin-bottom: 14px;
             display: block;
+        }
+
+        .footer-logo-link {
+            display: inline-block;
+            margin-bottom: 16px;
+            text-decoration: none;
+        }
+
+        .footer-logo-img {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            display: block;
+            border-radius: 8px;
+            filter: drop-shadow(0 2px 10px rgba(163, 34, 34, 0.35));
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+        }
+
+        .footer-logo-link:hover .footer-logo-img {
+            transform: scale(1.08);
+            filter: drop-shadow(0 4px 16px rgba(163, 34, 34, 0.55));
         }
 
         .footer-brand p {
@@ -2591,11 +3325,20 @@
             }
 
             .featured-banner {
-                grid-template-columns: auto 1fr;
+                grid-template-columns: 200px 1fr;
+                gap: 36px;
             }
 
             .featured-actions {
-                display: none;
+                grid-column: 1 / -1;
+                flex-direction: row;
+                flex-wrap: wrap;
+                width: 100%;
+            }
+
+            .btn-featured-dl,
+            .btn-featured-view {
+                flex: 1 1 240px;
             }
 
             .footer-top {
@@ -2660,11 +3403,23 @@
 
             .featured-banner {
                 grid-template-columns: 1fr;
-                padding: 28px;
+                padding: 32px 24px;
+                gap: 28px;
             }
 
-            .featured-img {
-                display: none;
+            .featured-img-3d-wrap {
+                margin: 0 auto;
+            }
+
+            .featured-actions {
+                flex-direction: row;
+                flex-wrap: wrap;
+                width: 100%;
+            }
+
+            .btn-featured-dl,
+            .btn-featured-view {
+                flex: 1 1 200px;
             }
 
             .sec-header {
@@ -2764,24 +3519,34 @@
             }
 
             .featured-banner {
-                padding: 20px;
-                gap: 16px;
+                padding: 24px 18px;
+                gap: 20px;
             }
 
             .featured-img-3d-wrap {
-                display: none;
+                width: 160px;
+                height: 232px;
+                margin: 0 auto;
             }
 
             .featured-title {
-                font-size: 1.3rem;
+                font-size: 1.5rem;
             }
 
             .featured-desc {
-                font-size: 0.82rem;
+                font-size: 0.85rem;
             }
 
-            .featured-meta .tag {
-                font-size: 0.55rem;
+            .featured-actions {
+                flex-direction: column;
+                width: 100%;
+                gap: 10px;
+            }
+
+            .btn-featured-dl,
+            .btn-featured-view {
+                width: 100%;
+                flex: 1 1 auto;
             }
 
             .tip-card {
@@ -2822,30 +3587,51 @@
                 justify-content: center;
             }
 
-            .categories-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
+            .cat-index-head {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+                padding-bottom: 18px;
             }
 
-            .cat-card {
-                padding: 20px 16px;
+            .cat-row {
+                min-height: 64px;
+                padding: 16px 0;
+                gap: 14px;
             }
 
-            .cat-icon {
-                width: 48px;
-                height: 48px;
+            .cat-code {
+                width: 38px;
+                font-size: 0.72rem;
             }
 
-            .cat-icon i {
-                font-size: 1.2rem;
+            .cat-code::after {
+                margin-left: 8px;
             }
 
             .cat-name {
-                font-size: 0.95rem;
+                font-size: 1.2rem;
             }
 
             .cat-count {
-                font-size: 0.65rem;
+                font-size: 0.72rem;
+            }
+
+            .cat-index-meta {
+                font-size: 0.72rem;
+            }
+
+            .cat-request {
+                padding: 20px 0 22px;
+                gap: 14px;
+            }
+
+            .cat-mark {
+                width: 38px;
+            }
+
+            .cat-note {
+                font-size: 0.7rem;
             }
 
             .contact-form-wrap {
@@ -3050,30 +3836,56 @@
                 font-size: 1.3rem;
             }
 
-            .categories-grid {
-                gap: 8px;
+            .cat-index-meta {
+                font-size: 0.68rem;
+                gap: 10px;
             }
 
-            .cat-card {
-                padding: 14px 10px;
+            .cat-index-meta span {
+                width: 18px;
             }
 
-            .cat-icon {
-                width: 40px;
-                height: 40px;
-                margin-bottom: 10px;
+            .cat-row {
+                min-height: 58px;
+                padding: 13px 0;
+                gap: 12px;
             }
 
-            .cat-icon i {
-                font-size: 1rem;
+            .cat-code {
+                width: 32px;
+                font-size: 0.7rem;
+            }
+
+            .cat-code::after {
+                height: 11px;
+                margin-left: 6px;
             }
 
             .cat-name {
-                font-size: 0.85rem;
+                font-size: 1.05rem;
             }
 
             .cat-count {
-                font-size: 0.6rem;
+                font-size: 0.7rem;
+                letter-spacing: 0.06em;
+            }
+
+            .cat-arrow {
+                width: 15px;
+                height: 15px;
+            }
+
+            .cat-request {
+                padding: 16px 0 18px;
+                gap: 12px;
+            }
+
+            .cat-mark {
+                width: 32px;
+            }
+
+            .cat-note {
+                font-size: 0.68rem;
             }
 
             .trust-inner {
@@ -3161,6 +3973,21 @@
                 width: 34px;
                 height: 34px;
                 font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .cat-row,
+            .cat-request {
+                gap: 10px;
+            }
+
+            .cat-request .cat-leader {
+                display: none;
+            }
+
+            .cat-request .cat-note {
+                margin-left: auto;
             }
         }
 
@@ -3637,9 +4464,9 @@
           "url": "https://psychosculpt5.blogspot.com/",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://i.postimg.cc/2SsNZs22/dark-psychology-jonathan-mind.webp",
-            "width": 512,
-            "height": 512
+            "url": "Duality of Mind and Knowledge.png",
+            "width": 1254,
+            "height": 1254
           },
           "description": "Online digital psychological library offering expert books on dark psychology, behavioral analysis, manipulation defense, and persuasion science.",
           "email": "support@psychosculpt.shop",
@@ -3819,7 +4646,7 @@
     <!-- CURTAIN PRELOADER -->
     <div class="preloader" id="preloader">
         <div class="preloader-inner">
-            <div class="preloader-logo"><i class="fas fa-book-open"></i></div>
+            <div class="preloader-logo"><img src="Duality of Mind and Knowledge.png" alt="PsychoSculpt Logo"></div>
             <div class="preloader-bar-wrap">
                 <div class="preloader-bar"></div>
             </div>
@@ -3831,7 +4658,7 @@
     <header id="header">
         <div class="nav-inner">
             <a href="#" class="logo">
-                <div class="logo-icon"><i class="fas fa-book-open"></i></div>
+                <div class="logo-icon"><img src="Duality of Mind and Knowledge.png" alt="PsychoSculpt Logo"></div>
                 <span class="logo-text">PsychoSculpt <span class="logo-tag">Archive</span></span>
             </a>
             <ul class="nav-links">
@@ -4005,7 +4832,11 @@
     <!-- FEATURED BOOK -->
     <section style="padding: 60px 40px 0;" class="reveal">
         <div class="featured-banner">
+            <div class="featured-card-glow" aria-hidden="true"></div>
+            <div class="featured-ambient-spotlight" aria-hidden="true"></div>
             <div class="featured-img-3d-wrap">
+                <div class="featured-ambient-glow" aria-hidden="true"></div>
+                <div class="featured-pedestal-shadow" aria-hidden="true"></div>
                 <div class="book-3d featured-book-3d">
                     <div class="book-3d-inner">
                         <div class="book-3d-front">
@@ -4013,6 +4844,7 @@
                                 alt="Dark Psychology by Jonathan Mind - Editor's Pick Cover Edition" width="260"
                                 height="390" loading="lazy" decoding="async">
                             <!-- imgbb was: https://i.ibb.co/0pwr7mCk/dark-psychology-jonathan-mind.webp -->
+                            <div class="featured-cover-sheen" aria-hidden="true"></div>
                             <div class="book-3d-front-inner"></div>
                         </div>
                         <div class="book-3d-spine"></div>
@@ -4025,20 +4857,45 @@
                 </div>
             </div>
             <div class="featured-meta">
-                <span class="tag">⭐ Editor's Pick of the Week</span>
-                <div class="featured-title">Dark Psychology<br>by Jonathan Mind</div>
-                <div class="featured-author">Jonathan Mind · Dark Psychology Series</div>
-                <div class="featured-desc">The definitive guide to understanding covert manipulation tactics, emotional
-                    control, and psychological influence. A must-read for anyone seeking to understand the hidden forces
-                    shaping human decisions.</div>
+                <div class="featured-eyebrow-row">
+                    <span class="featured-editorial-badge">
+                        <i class="fas fa-certificate"></i> Curators' Selection
+                    </span>
+                    <span class="featured-edition-tag">Archival Tier &middot; 2026 Core Canon</span>
+                </div>
+                <h2 class="featured-title serif">Dark Psychology: <em>The Practical Framework</em></h2>
+                <div class="featured-byline">
+                    <span class="featured-by">By</span>
+                    <span class="featured-author-name">Jonathan Mind</span>
+                    <span class="featured-meta-sep">/</span>
+                    <span class="featured-series">Dark Psychology &amp; Influence Series</span>
+                </div>
+                <div class="featured-tags-cluster">
+                    <span class="feat-tag"><i class="fas fa-shield-alt"></i> Cognitive Defense</span>
+                    <span class="feat-tag"><i class="fas fa-file-pdf"></i> PDF &amp; EPUB</span>
+                    <span class="feat-tag"><i class="fas fa-book-open"></i> 240 Pages</span>
+                    <span class="feat-tag feat-tag-gold"><i class="fas fa-star"></i> 3.9 &middot; 1.2k Ratings</span>
+                    <span class="feat-tag feat-tag-accent"><i class="fas fa-circle-check"></i> Complete Edition</span>
+                </div>
+                <p class="featured-desc">The definitive operational manual on covert manipulation tactics, psychological
+                    leverage, and insidious influence. Deconstructs how persuasion traps are engineered in high-stakes
+                    human encounters — and provides concrete defensive protocols to detect and dismantle them.</p>
             </div>
             <div class="featured-actions">
-                <button onclick="_GK()" class="btn-primary">
-                    <i class="fas fa-download"></i> Download PDF
+                <button onclick="_GK()" class="btn-featured-dl" aria-label="Download Dark Psychology PDF">
+                    <span class="btn-feat-icon"><i class="fas fa-download"></i></span>
+                    <span class="btn-feat-content">
+                        <span class="btn-feat-title">Download PDF</span>
+                        <span class="btn-feat-subtitle">Instant Direct Access &middot; Free</span>
+                    </span>
                 </button>
-                <a href="#contact" class="btn-ghost" style="justify-content:center;">
-                    <i class="fas fa-book-open"></i> Read More
-                </a>
+                <button onclick="openBookFrom3DShelf('Dark Psychology')" class="btn-featured-view" aria-label="Read More about Dark Psychology">
+                    <span class="btn-feat-icon"><i class="fas fa-book-open"></i></span>
+                    <span class="btn-feat-content">
+                        <span class="btn-feat-title">Read More</span>
+                        <span class="btn-feat-subtitle">Tactical Dossier &amp; Synopsis</span>
+                    </span>
+                </button>
             </div>
         </div>
 
@@ -4761,67 +5618,103 @@
 
     <!-- CATEGORIES SECTION -->
     <section class="categories-section" id="categories">
-        <div class="sec-header reveal" style="max-width:1400px;margin:0 auto 40px;">
-            <div>
-                <span class="sec-label">Explore By Topic</span>
-                <h2 class="sec-title">Browse <em>Categories</em></h2>
-            </div>
+        <div class="cat-index-head reveal">
+            <h2 class="sec-title">Browse <em>Categories</em></h2>
+            <p class="cat-index-meta">08 Subjects <span aria-hidden="true"></span> 21 Titles</p>
         </div>
-        <div class="categories-grid">
-            <a href="#books" class="cat-card reveal"
+
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <symbol id="cat-arrow-symbol" viewBox="0 0 24 24">
+                <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.25"
+                    stroke-linecap="round" stroke-linejoin="round" />
+            </symbol>
+        </svg>
+
+        <nav class="cat-index reveal" aria-label="Browse by subject">
+            <a href="#books" class="cat-row"
                 onclick="event.preventDefault(); applyCategoryFilter('Dark Psychology')">
-                <span class="cat-icon"><i class="fas fa-brain"></i></span>
-                <div class="cat-name">Dark Psychology</div>
-                <div class="cat-count">7 titles</div>
+                <span class="cat-code">01</span>
+                <span class="cat-name">Dark Psychology</span>
+                <span class="cat-leader" aria-hidden="true">&nbsp;</span>
+                <span class="cat-count">7 titles</span>
+                <svg class="cat-arrow" aria-hidden="true" focusable="false">
+                    <use href="#cat-arrow-symbol"></use>
+                </svg>
             </a>
-            <a href="#books" class="cat-card reveal"
-                onclick="event.preventDefault(); applyCategoryFilter('Mind Control')">
-                <span class="cat-icon"><i class="fas fa-eye"></i></span>
-                <div class="cat-name">Mind Control</div>
-                <div class="cat-count">3 titles</div>
+            <a href="#books" class="cat-row" onclick="event.preventDefault(); applyCategoryFilter('Mind Control')">
+                <span class="cat-code">02</span>
+                <span class="cat-name">Mind Control</span>
+                <span class="cat-leader" aria-hidden="true">&nbsp;</span>
+                <span class="cat-count">3 titles</span>
+                <svg class="cat-arrow" aria-hidden="true" focusable="false">
+                    <use href="#cat-arrow-symbol"></use>
+                </svg>
             </a>
-            <a href="#books" class="cat-card reveal"
-                onclick="event.preventDefault(); applyCategoryFilter('Power Dynamics')">
-                <span class="cat-icon"><i class="fas fa-chess-knight"></i></span>
-                <div class="cat-name">Power &amp; Strategy</div>
-                <div class="cat-count">1 title</div>
+            <a href="#books" class="cat-row" onclick="event.preventDefault(); applyCategoryFilter('Power Dynamics')">
+                <span class="cat-code">03</span>
+                <span class="cat-name">Power &amp; Strategy</span>
+                <span class="cat-leader" aria-hidden="true">&nbsp;</span>
+                <span class="cat-count">1 title</span>
+                <svg class="cat-arrow" aria-hidden="true" focusable="false">
+                    <use href="#cat-arrow-symbol"></use>
+                </svg>
             </a>
-            <a href="#books" class="cat-card reveal"
-                onclick="event.preventDefault(); applyCategoryFilter('Persuasion')">
-                <span class="cat-icon"><i class="fas fa-magnet"></i></span>
-                <div class="cat-name">Persuasion</div>
-                <div class="cat-count">3 titles</div>
+            <a href="#books" class="cat-row" onclick="event.preventDefault(); applyCategoryFilter('Persuasion')">
+                <span class="cat-code">04</span>
+                <span class="cat-name">Persuasion</span>
+                <span class="cat-leader" aria-hidden="true">&nbsp;</span>
+                <span class="cat-count">3 titles</span>
+                <svg class="cat-arrow" aria-hidden="true" focusable="false">
+                    <use href="#cat-arrow-symbol"></use>
+                </svg>
             </a>
-            <a href="#books" class="cat-card reveal"
-                onclick="event.preventDefault(); applyCategoryFilter('Behavioral Science')">
-                <span class="cat-icon"><i class="fas fa-project-diagram"></i></span>
-                <div class="cat-name">Behavioral Science</div>
-                <div class="cat-count">3 titles</div>
+            <a href="#books" class="cat-row" onclick="event.preventDefault(); applyCategoryFilter('Behavioral Science')">
+                <span class="cat-code">05</span>
+                <span class="cat-name">Behavioral Science</span>
+                <span class="cat-leader" aria-hidden="true">&nbsp;</span>
+                <span class="cat-count">3 titles</span>
+                <svg class="cat-arrow" aria-hidden="true" focusable="false">
+                    <use href="#cat-arrow-symbol"></use>
+                </svg>
             </a>
-            <a href="#books" class="cat-card reveal"
-                onclick="event.preventDefault(); applyCategoryFilter('Mind Games')">
-                <span class="cat-icon"><i class="fas fa-dice"></i></span>
-                <div class="cat-name">Mind Games</div>
-                <div class="cat-count">2 titles</div>
+            <a href="#books" class="cat-row" onclick="event.preventDefault(); applyCategoryFilter('Mind Games')">
+                <span class="cat-code">06</span>
+                <span class="cat-name">Mind Games</span>
+                <span class="cat-leader" aria-hidden="true">&nbsp;</span>
+                <span class="cat-count">2 titles</span>
+                <svg class="cat-arrow" aria-hidden="true" focusable="false">
+                    <use href="#cat-arrow-symbol"></use>
+                </svg>
             </a>
-            <a href="#books" class="cat-card reveal"
-                onclick="event.preventDefault(); applyCategoryFilter('Human Nature')">
-                <span class="cat-icon"><i class="fas fa-leaf"></i></span>
-                <div class="cat-name">Human Nature</div>
-                <div class="cat-count">1 title</div>
+            <a href="#books" class="cat-row" onclick="event.preventDefault(); applyCategoryFilter('Human Nature')">
+                <span class="cat-code">07</span>
+                <span class="cat-name">Human Nature</span>
+                <span class="cat-leader" aria-hidden="true">&nbsp;</span>
+                <span class="cat-count">1 title</span>
+                <svg class="cat-arrow" aria-hidden="true" focusable="false">
+                    <use href="#cat-arrow-symbol"></use>
+                </svg>
             </a>
-            <a href="#books" class="cat-card reveal"
-                onclick="event.preventDefault(); applyCategoryFilter('Human Behavior')">
-                <span class="cat-icon"><i class="fas fa-users"></i></span>
-                <div class="cat-name">Human Behavior</div>
-                <div class="cat-count">1 title</div>
+            <a href="#books" class="cat-row" onclick="event.preventDefault(); applyCategoryFilter('Human Behavior')">
+                <span class="cat-code">08</span>
+                <span class="cat-name">Human Behavior</span>
+                <span class="cat-leader" aria-hidden="true">&nbsp;</span>
+                <span class="cat-count">1 title</span>
+                <svg class="cat-arrow" aria-hidden="true" focusable="false">
+                    <use href="#cat-arrow-symbol"></use>
+                </svg>
             </a>
-            <a href="#contact" class="cat-card reveal" style="border-style:dashed;">
-                <span class="cat-icon"><i class="fas fa-plus"></i></span>
-                <div class="cat-name">Request Topic</div>
-                <div class="cat-count">We'll source it</div>
-            </a>
-        </div>
+        </nav>
+
+        <a href="#contact" class="cat-request reveal">
+            <span class="cat-mark" aria-hidden="true"></span>
+            <span class="cat-name">Request Topic</span>
+            <span class="cat-leader" aria-hidden="true">&nbsp;</span>
+            <span class="cat-note">We'll source it</span>
+            <svg class="cat-arrow" aria-hidden="true" focusable="false">
+                <use href="#cat-arrow-symbol"></use>
+            </svg>
+        </a>
     </section>
 
     <!-- QUOTE SECTION -->
@@ -5291,6 +6184,10 @@
         <div class="footer-inner">
             <div class="footer-top">
                 <div class="footer-brand">
+                    <a href="#" class="footer-logo-link">
+                        <img src="Duality of Mind and Knowledge.png" alt="PsychoSculpt – Duality of Mind and Knowledge"
+                            class="footer-logo-img">
+                    </a>
                     <span class="logo-text serif">PsychoSculpt <em
                             style="color:var(--red-400);font-style:normal;">BOOKS</em></span>
                     <p>A curated library of books on dark psychology, power, persuasion, and the hidden science of human
@@ -5384,6 +6281,7 @@
         // ── Filter pills ──
         document.querySelectorAll('.pill').forEach(pill => {
             pill.addEventListener('click', () => {
+                activeCategoryFilter = null;
                 document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
                 pill.classList.add('active');
                 filterCards();
@@ -5676,6 +6574,75 @@
             }, { passive: true });
         }
 
+        // ── Featured Book & Editor's Pick Micro-Interactions Controller ──
+        if (featuredSection && featuredBook) {
+            let featTargetMX = 0, featTargetMY = 0;
+            let featCurMX = 0, featCurMY = 0;
+            const FEAT_SPRING = 0.085;
+            let featRafId = null;
+            const featuredAmbientGlow = featuredSection.querySelector('.featured-ambient-glow');
+
+            function featSpringLoop() {
+                featCurMX += (featTargetMX - featCurMX) * FEAT_SPRING;
+                featCurMY += (featTargetMY - featCurMY) * FEAT_SPRING;
+
+                const diff = Math.abs(featCurMX - featTargetMX) + Math.abs(featCurMY - featTargetMY);
+
+                const ry = (featCurMX * 14).toFixed(2);
+                const rx = (-featCurMY * 10).toFixed(2);
+                featuredBook.style.setProperty('--feat-mouse-ry', `${ry}deg`);
+                featuredBook.style.setProperty('--feat-mouse-rx', `${rx}deg`);
+
+                if (featuredAmbientGlow) {
+                    const glowX = (featCurMX * 20).toFixed(1);
+                    const glowY = (featCurMY * 14).toFixed(1);
+                    featuredAmbientGlow.style.setProperty('--feat-glow-dx', `${glowX}px`);
+                    featuredAmbientGlow.style.setProperty('--feat-glow-dy', `${glowY}px`);
+                }
+
+                if (diff > 0.002) {
+                    featRafId = requestAnimationFrame(featSpringLoop);
+                } else {
+                    featRafId = null;
+                }
+            }
+
+            featuredSection.addEventListener('mousemove', (e) => {
+                const r = featuredSection.getBoundingClientRect();
+                featTargetMX = (e.clientX - r.left) / r.width - 0.5;
+                featTargetMY = (e.clientY - r.top) / r.height - 0.5;
+
+                // Interactive cursor-following soft border glow & spotlight
+                const px = (((e.clientX - r.left) / r.width) * 100).toFixed(1);
+                const py = (((e.clientY - r.top) / r.height) * 100).toFixed(1);
+                featuredSection.style.setProperty('--feat-mouse-x', `${px}%`);
+                featuredSection.style.setProperty('--feat-mouse-y', `${py}%`);
+
+                if (!featRafId) featRafId = requestAnimationFrame(featSpringLoop);
+            }, { passive: true });
+
+            featuredSection.addEventListener('mouseleave', () => {
+                featTargetMX = 0;
+                featTargetMY = 0;
+                if (!featRafId) featRafId = requestAnimationFrame(featSpringLoop);
+            }, { passive: true });
+        }
+
+        // ── Tactile Button Feedback: Ripple Micro-Interaction ──
+        document.querySelectorAll('.btn-featured-dl, .btn-featured-view').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                const ripple = document.createElement('span');
+                ripple.className = 'btn-feat-ripple';
+                const size = Math.max(rect.width, rect.height) * 1.8;
+                ripple.style.width = ripple.style.height = `${size}px`;
+                ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+                ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
         // ── Visibility tracking for scroll animations ──
         const visibilityObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -5745,7 +6712,7 @@
                 });
             }
 
-            // 2. Featured book cover opening on scroll
+            // 2. Featured book cover opening on scroll (Controlled, dramatic & legible peek)
             if (isFeaturedVisible && featuredSection && featuredCover && featuredBook) {
                 const rect = featuredSection.getBoundingClientRect();
                 const viewHeight = window.innerHeight;
@@ -5758,12 +6725,14 @@
                     openProgress = Math.min(1, (progress - 0.15) / 0.4);
                 }
 
-                const openAngle = openProgress * -130;
+                // Subtle, elegant peek preserving front cover legibility (max -32deg)
+                const openAngle = openProgress * -32;
                 featuredCover.style.setProperty('--book-cover-open', `${openAngle}deg`);
 
-                const yRot = -20 + (openProgress * 22);
-                const xRot = 15 - (openProgress * 5);
-                featuredBook.style.transform = `rotateY(${yRot}deg) rotateX(${xRot}deg) rotateZ(-3deg)`;
+                const yRot = -18 + (openProgress * 10);
+                const xRot = 7 - (openProgress * 3);
+                featuredBook.style.setProperty('--feat-base-ry', `${yRot}deg`);
+                featuredBook.style.setProperty('--feat-base-rx', `${xRot}deg`);
             }
         }
 
@@ -5957,7 +6926,7 @@
 
                 // Hover triggers for interactive elements
                 const interactiveTargets = document.querySelectorAll(
-                    'a, button, .pill, .book-card, .faq-item, .cat-card, input, select'
+                    'a, button, .pill, .book-card, .faq-item, input, select'
                 );
                 interactiveTargets.forEach(el => {
                     el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
