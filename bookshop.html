@@ -52,27 +52,37 @@
 
     <style>
         :root {
+            color-scheme: dark;
+
+            /* Ink & heat — reds stay saturated only on surfaces; text accents
+               use the lighter end so nothing recedes into the background. */
             --red-900: #2a0808;
             --red-800: #420d0d;
             --red-700: #731313;
             --red-600: #8a1919;
             --red-500: #a32222;
-            --red-400: #c23b3b;
-            --red-300: #d66161;
+            --red-400: #cf5c50;
+            --red-300: #dd8574;
             --red-glow: transparent;
-            --bg: #0e0d0c;
-            --bg-2: #141210;
-            --surface: #181614;
-            --surface-2: #211e1b;
-            --border: rgba(239, 233, 222, 0.08);
-            --border-hot: rgba(160, 40, 40, 0.45);
-            --rule: rgba(239, 233, 222, 0.14);
-            --rule-strong: rgba(239, 233, 222, 0.24);
-            --text: #efe9de;
-            --text-muted: #aaa398;
-            --text-dim: #7b7266;
-            --gold: #c29d47;
-            --gold-light: #dfbc62;
+            --accent-ink: #de8574;
+
+            /* Warm charcoal ladder — lifted off pure black to tame halation
+               around light serif type during long reading sessions. */
+            --bg: #15120f;
+            --bg-2: #1a1714;
+            --surface: #1e1a16;
+            --surface-2: #26211c;
+            --border: rgba(232, 225, 212, 0.09);
+            --border-hot: rgba(196, 82, 68, 0.5);
+            --rule: rgba(232, 225, 212, 0.15);
+            --rule-strong: rgba(232, 225, 212, 0.26);
+
+            /* Text ladder — the bottom tier clears 4.5:1 on every surface. */
+            --text: #e6dfd1;
+            --text-muted: #b5ada0;
+            --text-dim: #978e80;
+            --gold: #cfa85e;
+            --gold-light: #e3c179;
         }
 
         * {
@@ -91,6 +101,21 @@
             background: var(--bg);
             overflow-x: hidden;
             cursor: default;
+            /* Subpixel fringing is the main source of red/green halation on dark
+               ground; grayscale smoothing keeps serif edges calm. */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        ::selection {
+            background: rgba(207, 92, 80, 0.35);
+            color: #f4ede1;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--red-400);
+            outline-offset: 3px;
         }
 
         /* ── NOISE TEXTURE ── */

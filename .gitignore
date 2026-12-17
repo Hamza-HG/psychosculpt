@@ -1,0 +1,45 @@
+# ── Secrets & environment ──────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+credentials.*
+
+# ── Python ─────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# ── Rendered / generated media (from psychosculpt_reveal.py) ───────────────
+_frames/
+_audio.wav
+psychosculpt_reveal.mp4
+*.mp4
+
+# ── Backups, temp & logs ───────────────────────────────────────────────────
+*.bak
+*.orig
+*.tmp
+*.swp
+*~
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editors / tooling ──────────────────────────────────────────────────────
+.vscode/
+.idea/
+node_modules/
+dist/
+build/
+.next/
+
+# ── Impeccable local runtime state ─────────────────────────────────────────
+.impeccable/live/
