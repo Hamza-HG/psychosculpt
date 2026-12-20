@@ -57,7 +57,7 @@ The site has no build step and no npm dependencies. The server code uses only No
 1. **Main Page → offer.** Any download button calls `startOffer()` in `index.html`. It first `POST`s `/api/start`, which sets a signed, `HttpOnly`, `SameSite=Lax` `ps_session` cookie containing a `startedAt` timestamp (HMAC-SHA256 using `SESSION_SECRET`; `Secure` is added automatically on HTTPS). It then opens the existing AdBlueMedia locker (`_GK()`).
 2. **AdBlueMedia → Request Book Page.** When AdBlueMedia redirects back to the configured Redirect URL (`/api/offer-return`), the function verifies the cookie signature, checks that the session has not already been activated, and enforces a minimum server-side delay (6 seconds) before marking the cookie active with an `activatedAt` timestamp. It then redirects `303` to `/request-a-book`.
 3. **Protected page.** `/request-a-book` and `/request-a-book.html` are rewritten to `/api/request-book`. The function serves the page only when a valid, unexpired active session cookie exists; otherwise it redirects to `/`. There is no static `request-a-book.html` file in the deployment. The page receives only public book IDs/titles from `/api/books`.
-4. **Choose a book.** The page `POST`s JSON `{ bookId }` to `/api/download/authorize`. The server validates the signed session cookie and book ID, clears the `ps_session` cookie, and returns `{ downloadUrl }` from the selected `BOOKS_JSON` entry. No CSRF token is used; the `SameSite=Lax` cookie and the required JSON content type block basic cross-site form posts.
+4. **Choose a book.** The page `POST`s JSON `{ bookId, email, requestId }` to `/api/download/authorize` (email is the existing optional field; no extra form steps). For every identifiable book request the backend first sends one Telegram notification (email, book title, date/time) when `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHAT_ID` are configured, whether the download then succeeds or fails; a Telegram failure never blocks the download. The server validates the signed session cookie and book ID, clears the `ps_session` cookie, and returns `{ downloadUrl }` from the selected `BOOKS_JSON` entry. No CSRF token is used; the `SameSite=Lax` cookie and the required JSON content type block basic cross-site form posts.
 5. **Download starts.** The page loads the returned Drive URL in a hidden iframe, which triggers the browser download from Google Drive. It shows "Download initiated" (not "completed") and redirects the original tab to `/`.
 
 The session is intentionally storage-free: all session state lives in the signed cookie. Clearing the cookie after authorization makes the normal flow one download per browser session, but it cannot guarantee strict one-time access (see [Security limitations](#security-limitations-important)).
@@ -76,9 +76,11 @@ Add these in **Vercel → Project → Settings → Environment Variables** (Prod
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `SESSION_SECRET` | Yes | Random secret of at least 32 characters used to sign and verify the session cookie. Generate with `openssl rand -hex 32`. |
+| `TELEGRAM_BOT_TOKEN` | No | Bot token from @BotFather for book-request notifications. Server-side only; when unset, notifications are skipped. |
+| `TELEGRAM_CHAT_ID` | No | Personal Telegram chat id that receives book-request notifications. Server-side only. |
 | `BOOKS_JSON` | Yes (for books to appear) | JSON array of books including each book's full Google Drive `url` (base64 of the JSON array is also accepted). Set this in Vercel rather than committing real Drive URLs to the public GitHub repo. When unset, all placeholder entries in `api/_lib/books.js` are hidden. Schema is shown under [Adding new books later](#adding-new-books-later). |
 
-There are no other environment variables. Session timings are fixed in `api/_lib/config.js` (`MIN_OFFER_SECONDS = 6`, `ACCESS_TTL_SECONDS = 600`, `GATE_TTL_SECONDS = 900`); edit that file and redeploy if you want different values. `.env.example` contains the same two variables with no real values. After changing environment variables, redeploy so functions pick them up.
+Telegram notifications are optional and use the two variables above. Session timings are fixed in `api/_lib/config.js` (`MIN_OFFER_SECONDS = 6`, `ACCESS_TTL_SECONDS = 600`, `GATE_TTL_SECONDS = 900`); edit that file and redeploy if you want different values. `.env.example` contains the same variables with no real values. After changing environment variables, redeploy so functions pick them up.
 
 ## Google Drive link setup
 
@@ -134,7 +136,7 @@ To remove a book, delete its entry from `BOOKS_JSON` and redeploy. To change a t
 ## Deploying on Vercel
 
 1. Connect the repository to Vercel (project root = this folder).
-2. Add `SESSION_SECRET` and `BOOKS_JSON` in **Settings → Environment Variables**.
+2. Add `SESSION_SECRET` and `BOOKS_JSON` in **Settings → Environment Variables** (plus `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` if you want book-request notifications).
 3. Deploy. Vercel detects the `api/` functions automatically; there is no build command needed and no Redis/database integration to add. Keep `vercel.json` so `/request-a-book`, `/request-a-book/`, and `/request-a-book.html` route to `/api/request-book`.
 4. Confirm the root `/` serves `index.html` and `/request-a-book` redirects to `/` when opened directly in a fresh browser/incognito window.
 
