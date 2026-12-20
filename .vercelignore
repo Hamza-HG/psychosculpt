@@ -1,0 +1,9 @@
+# Keep operator documentation, example env files and local notes out of the
+# public deployment. None of these are needed to serve the site or API.
+README.md
+PRODUCT.md
+security-idea.txt
+.env.example
+.env
+.env.*
+.impeccable/

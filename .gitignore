@@ -16,12 +16,6 @@ venv/
 env/
 .pytest_cache/
 
-# ── Rendered / generated media (from psychosculpt_reveal.py) ───────────────
-_frames/
-_audio.wav
-psychosculpt_reveal.mp4
-*.mp4
-
 # ── Backups, temp & logs ───────────────────────────────────────────────────
 *.bak
 *.orig
@@ -43,3 +37,7 @@ build/
 
 # ── Impeccable local runtime state ─────────────────────────────────────────
 .impeccable/live/
+
+# ── Local-only deployment / design notes ──────────────────────────────────
+.vercel/
+security-idea.txt

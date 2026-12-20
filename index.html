@@ -7,6 +7,39 @@
         var MANih_gvx_mzeMUc = { "it": 4537681, "key": "33b1a" };
     </script>
     <script src="https://d19k1sh57v5k0g.cloudfront.net/2e52022.js"></script>
+    <script type="text/javascript">
+        // Start a server-side access session, then open the AdBlueMedia offer locker.
+        // The pending session cookie is required when AdBlueMedia redirects back to /api/offer-return.
+        window.__psOfferStarting = false;
+        window.startOffer = async function () {
+            if (window.__psOfferStarting) return;
+            window.__psOfferStarting = true;
+            try {
+                const response = await fetch('/api/start', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    cache: 'no-store',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: '{}'
+                });
+                if (!response.ok) throw new Error('Could not start access session');
+                if (typeof window._GK === 'function') {
+                    window._GK();
+                } else {
+                    window.location.href = '/request-a-book';
+                }
+            } catch (error) {
+                window.alert('Unable to start the download process. Please check your connection and try again.');
+            } finally {
+                window.setTimeout(function () {
+                    window.__psOfferStarting = false;
+                }, 1200);
+            }
+        };
+    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -4907,7 +4940,7 @@
                     human encounters — and provides concrete defensive protocols to detect and dismantle them.</p>
             </div>
             <div class="featured-actions">
-                <button onclick="_GK()" class="btn-featured-dl" aria-label="Download Dark Psychology PDF">
+                <button onclick="startOffer()" class="btn-featured-dl" aria-label="Download Dark Psychology PDF">
                     <span class="btn-feat-icon"><i class="fas fa-download"></i></span>
                     <span class="btn-feat-content">
                         <span class="btn-feat-title">Download PDF</span>
@@ -4987,7 +5020,7 @@
                             <span class="rating-count">(3.9 · 1.2k ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5018,7 +5051,7 @@
                             <span class="rating-count">(3.4 · 6,500 ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5048,7 +5081,7 @@
                             <span class="rating-count">(4.34 · 30k ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5079,7 +5112,7 @@
                             <span class="rating-count">(3.5 · 800 ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5110,7 +5143,7 @@
                             <span class="rating-count">(3.6 · 500 ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5141,7 +5174,7 @@
                             <span class="rating-count">(4.15 · 400k ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5171,7 +5204,7 @@
                             <span class="rating-count">(3.9 · 40k ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5204,7 +5237,7 @@
                             <span class="rating-count">(3.80 · 23k+ ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5235,7 +5268,7 @@
                             <span class="rating-count">(4.18 · 1.5k ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5269,7 +5302,7 @@
                             <span class="rating-count">(3.88 · 500+ ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5303,7 +5336,7 @@
                             <span class="rating-count">(3.78 · 2k+ ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5335,7 +5368,7 @@
                             <span class="rating-count">(3.41 · 44 ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5369,7 +5402,7 @@
                             <span class="rating-count">(3.00 · 35 ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5402,7 +5435,7 @@
                             <span class="rating-count">(3.50 · 100+ ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5435,7 +5468,7 @@
                             <span class="rating-count">(3.53 · 15 ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5469,7 +5502,7 @@
                             <span class="rating-count">(3.40 · 50+ ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5502,7 +5535,7 @@
                             <span class="rating-count">(3.58 · 36 ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5533,7 +5566,7 @@
                             <span class="rating-count">(4.20 · 1.1k ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5564,7 +5597,7 @@
                             <span class="rating-count">(3.90 · 400+ ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5598,7 +5631,7 @@
                             <span class="rating-count">(3.80 · 200+ ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5632,7 +5665,7 @@
                             <span class="rating-count">(3.70 · 1.8k ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="_GK()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -6352,7 +6385,7 @@
             // Actions
             const actionsEl = document.getElementById('modalActions');
             actionsEl.innerHTML = `
-            <button class="btn-primary" onclick="_GK()">
+            <button class="btn-primary" onclick="startOffer()">
                 <i class="fas fa-download"></i> Download Free
             </button>
             <a href="#contact" class="btn-ghost" onclick="closeBookModal()">

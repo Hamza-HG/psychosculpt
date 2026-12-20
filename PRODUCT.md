@@ -24,12 +24,12 @@ A single curated destination for the dark-psychology and persuasion canon plus t
 
 ## Operating Context
 
-- Primary surface is `bookshop.html`: a single static HTML file with all CSS and JS inline; no build step, no framework.
+- Primary surface is `index.html`: a self-contained storefront with inline CSS and JS; no build step or framework. Downloads and the protected Request Book Page are handled by Vercel Serverless Functions in `api/` (Node.js built-ins only).
 - `slides/index.html` is a 3D book-shelf showcase kept as reference and extra customization for the bookshop, not the primary site.
-- Published through Blogger, canonical URL `https://psychosculpt5.blogspot.com/`. The live site is currently in editing mode.
-- Book requests submit through a Getform.io endpoint.
-- Downloads unlock directly behind the sponsor-offer gate (CPALead / AdBlueMedia script in the page head). This gate is a permanent part of the product. There is no email, OTP, or account step.
-- The "Request a Book" form works without an email address; the email field is optional.
+- Published through Vercel, canonical URL `https://psychosculpt.vercel.app/`. A legacy Blogger site (`https://psychosculpt5.blogspot.com/`) predates the Vercel deployment.
+- Book requests are now a single-use protected download selection page behind the offer return, served by `/api/request-book`; the previous Getform.io request form was replaced.
+- Downloads are hosted as public Google Drive links, kept server-side in `BOOKS_JSON` and released only after a sponsor-offer gate (CPALead / AdBlueMedia script in the main page head) and server-validated session. The browser then downloads directly from Google Drive while the original tab returns to the main page. The gate is a permanent part of the product. There is no email, OTP, or account step.
+- The download page requires no email; users choose one available book from a server-provided list and may download once per offer access.
 
 ## Capabilities and Constraints
 

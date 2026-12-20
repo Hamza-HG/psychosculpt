@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/request-a-book",
+      "destination": "/api/request-book"
+    },
+    {
+      "source": "/request-a-book/",
+      "destination": "/api/request-book"
+    },
+    {
+      "source": "/request-a-book.html",
+      "destination": "/api/request-book"
+    }
+  ]
+}
