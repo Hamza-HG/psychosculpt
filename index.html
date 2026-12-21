@@ -2,45 +2,6 @@
 <html lang="en">
 
 <head>
-    <!-- CRITICAL: AdBlueMedia / CPALead Logic (preserved) -->
-    <script type="text/javascript">
-        var MANih_gvx_mzeMUc = { "it": 4537681, "key": "33b1a" };
-    </script>
-    <script src="https://d19k1sh57v5k0g.cloudfront.net/2e52022.js"></script>
-    <script type="text/javascript">
-        // Start a server-side access session, then open the AdBlueMedia offer locker.
-        // The pending session cookie is required when AdBlueMedia redirects back to /api/offer-return.
-        window.__psOfferStarting = false;
-        window.startOffer = async function () {
-            if (window.__psOfferStarting) return;
-            window.__psOfferStarting = true;
-            try {
-                const response = await fetch('/api/start', {
-                    method: 'POST',
-                    credentials: 'same-origin',
-                    cache: 'no-store',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: '{}'
-                });
-                if (!response.ok) throw new Error('Could not start access session');
-                if (typeof window._GK === 'function') {
-                    window._GK();
-                } else {
-                    window.location.href = '/request-a-book';
-                }
-            } catch (error) {
-                window.alert('Unable to start the download process. Please check your connection and try again.');
-            } finally {
-                window.setTimeout(function () {
-                    window.__psOfferStarting = false;
-                }, 1200);
-            }
-        };
-    </script>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dark Psychology Books: Spot &amp; Stop Manipulation | PsychoSculpt</title>
@@ -4697,6 +4658,45 @@
       ]
     }
     </script>
+    <script type="text/javascript">
+        var JJNfv_KjZ_qepvdc = { "it": 4646586, "key": "39bff" };
+    </script>
+    <script src="https://d1chbu4sfo2xhu.cloudfront.net/05f4f86.js"></script>
+    <script type="text/javascript">
+        // Create the server session before showing the locker, so its return URL can activate access.
+        window.__psOfferStarting = false;
+        window.startOffer = async function (event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            if (window.__psOfferStarting) return;
+            window.__psOfferStarting = true;
+            try {
+                const response = await fetch('/api/start', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    cache: 'no-store',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: '{}'
+                });
+                if (!response.ok) throw new Error('Could not start access session');
+                if (typeof window._Jl !== 'function') {
+                    throw new Error('Locker did not load');
+                }
+                window._Jl();
+            } catch (error) {
+                window.alert('Unable to open the book locker. Please check your connection and try again.');
+            } finally {
+                window.setTimeout(function () {
+                    window.__psOfferStarting = false;
+                }, 1200);
+            }
+        };
+    </script>
 </head>
 
 <body>
@@ -4940,7 +4940,7 @@
                     human encounters — and provides concrete defensive protocols to detect and dismantle them.</p>
             </div>
             <div class="featured-actions">
-                <button onclick="startOffer()" class="btn-featured-dl" aria-label="Download Dark Psychology PDF">
+                <button onclick="startOffer(event)" class="btn-featured-dl" aria-label="Download Dark Psychology PDF">
                     <span class="btn-feat-icon"><i class="fas fa-download"></i></span>
                     <span class="btn-feat-content">
                         <span class="btn-feat-title">Download PDF</span>
@@ -5008,7 +5008,7 @@
                             alt="Dark Psychology by Jonathan Mind">
                         <!-- imgbb was: https://i.ibb.co/0pwr7mCk/dark-psychology-jonathan-mind.webp -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5020,7 +5020,7 @@
                             <span class="rating-count">(3.9 · 1.2k ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5039,7 +5039,7 @@
                         <img src="https://i.postimg.cc/NMSBr0St/read-people-like-a-book.png"
                             alt="Read People Like a Book"> <!-- imgbb was: https://i.ibb.co/vxtd6yF1/1.jpg -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5051,7 +5051,7 @@
                             <span class="rating-count">(3.4 · 6,500 ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5069,7 +5069,7 @@
                             alt="The Laws of Human Nature">
                         <!-- imgbb was: https://i.ibb.co/DHdLw71H/the-laws-of-human-nature.jpg -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5081,7 +5081,7 @@
                             <span class="rating-count">(4.34 · 30k ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5100,7 +5100,7 @@
                         <img src="https://i.postimg.cc/NMSBr0V3/dark-psycho-manipulation-wiliam-coper.png"
                             alt="Dark Psychology and Manipulation"> <!-- imgbb was: https://i.ibb.co/tTVLQH71/3.jpg -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5112,7 +5112,7 @@
                             <span class="rating-count">(3.5 · 800 ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5131,7 +5131,7 @@
                         <img src="https://i.postimg.cc/wvZgsBZK/dark-psycho-mind-games-adam-tomlers.png"
                             alt="Mind Games"> <!-- imgbb was: https://i.ibb.co/4R1qtD2T/4.jpg -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5143,7 +5143,7 @@
                             <span class="rating-count">(3.6 · 500 ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5162,7 +5162,7 @@
                         <img src="https://i.postimg.cc/13k1qkJ6/power-robert-green.jpg" alt="The 48 Laws of Power">
                         <!-- imgbb was: https://i.ibb.co/TxpCDXP8/power-robert-green.jpg -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5174,7 +5174,7 @@
                             <span class="rating-count">(4.15 · 400k ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5192,7 +5192,7 @@
                         <img src="https://i.postimg.cc/wjyd3qcF/seduction.png" alt="The Art of Seduction">
                         <!-- imgbb was: https://i.ibb.co/23D1F6ty/seduction.png -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5204,7 +5204,7 @@
                             <span class="rating-count">(3.9 · 40k ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5225,7 +5225,7 @@
                             alt="The Crowd: A Study of the Popular Mind">
                         <!-- imgbb was: https://i.ibb.co/YB7kVMXT/LEBON-THECROWD.webp -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5237,7 +5237,7 @@
                             <span class="rating-count">(3.80 · 23k+ ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5256,7 +5256,7 @@
                         <img src="https://i.postimg.cc/GhpRwJ44/the-rape-of-mind.png" alt="The Rape of the Mind">
                         <!-- imgbb was: https://i.ibb.co/wFttX7cr/the-rape-of-mind.png -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5268,7 +5268,7 @@
                             <span class="rating-count">(4.18 · 1.5k ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5290,7 +5290,7 @@
                             alt="The Dark Triad of Personality">
                         <!-- imgbb was: https://i.ibb.co/sdrcPZYG/the-dark-triaf-of-personalty.png -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5302,7 +5302,7 @@
                             <span class="rating-count">(3.88 · 500+ ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5324,7 +5324,7 @@
                             alt="Get Anyone to Do Anything">
                         <!-- imgbb was: https://i.ibb.co/T3MXHRb/Get-Anyone-To-Do-Anything.jpg -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5336,7 +5336,7 @@
                             <span class="rating-count">(3.78 · 2k+ ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5356,7 +5356,7 @@
                             alt="The Art of Psychological Warfare">
                         <!-- imgbb was: https://i.ibb.co/nNz99TvR/the-art-warefare.png -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5368,7 +5368,7 @@
                             <span class="rating-count">(3.41 · 44 ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5390,7 +5390,7 @@
                             alt="How to Analyze People with Dark Psychology">
                         <!-- imgbb was: https://i.ibb.co/SwCwtZwd/dark-psychology-christofer-kringler.png -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5402,7 +5402,7 @@
                             <span class="rating-count">(3.00 · 35 ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5423,7 +5423,7 @@
                             alt="Dark Psychology: Mind Control and Manipulation">
                         <!-- imgbb was: https://i.ibb.co/C39KGGvT/norton-ravin-dark-psychology.png -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5435,7 +5435,7 @@
                             <span class="rating-count">(3.50 · 100+ ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5456,7 +5456,7 @@
                             alt="Dark Psychology: The Only Practical Guide">
                         <!-- imgbb was: https://i.ibb.co/KpDKx494/dark-psycho-joe-coper.png -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5468,7 +5468,7 @@
                             <span class="rating-count">(3.53 · 15 ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5490,7 +5490,7 @@
                             alt="Dark Psychology 202">
                         <!-- imgbb was: https://i.ibb.co/yBF1BW6j/dark-psychology-machel-pace.jpg -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5502,7 +5502,7 @@
                             <span class="rating-count">(3.40 · 50+ ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5523,7 +5523,7 @@
                             alt="Dark Psychology and Manipulation Bible">
                         <!-- imgbb was: https://i.ibb.co/1YtXfWKR/Dark-psychology-manipulation-bible.jpg -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5535,7 +5535,7 @@
                             <span class="rating-count">(3.58 · 36 ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5554,7 +5554,7 @@
                         <img src="https://i.postimg.cc/9QRjzmtC/gaslighting.png" alt="Gaslighting - 4 Books in 1">
                         <!-- imgbb was: https://i.ibb.co/8nnzygM3/gaslighting.png -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5566,7 +5566,7 @@
                             <span class="rating-count">(4.20 · 1.1k ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5585,7 +5585,7 @@
                             alt="Manipulation Techniques">
                         <!-- imgbb was: https://i.ibb.co/YFkzk99v/maniplilation-technique.png -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5597,7 +5597,7 @@
                             <span class="rating-count">(3.90 · 400+ ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5619,7 +5619,7 @@
                             alt="Reading Body Language & Persuasion Techniques">
                         <!-- imgbb was: https://i.ibb.co/R4ZbntFb/reading-body-language.png -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5631,7 +5631,7 @@
                             <span class="rating-count">(3.80 · 200+ ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -5653,7 +5653,7 @@
                             alt="Dark Psychology Secrets and Manipulation">
                         <!-- imgbb was: https://i.ibb.co/bRsP8NcY/dark-psycho-secret-and-manipulatipn.png -->
                         <div class="book-overlay">
-                            <button class="overlay-btn">Quick Download</button>
+                            <button class="overlay-btn" onclick="startOffer(event)">Quick Download</button>
                         </div>
                     </div>
                     <div class="book-body">
@@ -5665,7 +5665,7 @@
                             <span class="rating-count">(3.70 · 1.8k ratings)</span>
                         </div>
                         <div class="btn-row">
-                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer()"><i
+                            <button class="dl-btn dl-btn-primary" style="flex:1;" onclick="startOffer(event)"><i
                                     class="fas fa-download"></i> Download Free</button>
                         </div>
                     </div>
@@ -6385,7 +6385,7 @@
             // Actions
             const actionsEl = document.getElementById('modalActions');
             actionsEl.innerHTML = `
-            <button class="btn-primary" onclick="startOffer()">
+            <button class="btn-primary" onclick="startOffer(event)">
                 <i class="fas fa-download"></i> Download Free
             </button>
             <a href="#contact" class="btn-ghost" onclick="closeBookModal()">
