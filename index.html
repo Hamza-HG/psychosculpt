@@ -2822,6 +2822,87 @@
             box-shadow: 0 10px 30px rgba(139, 0, 0, 0.4);
         }
 
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: wait;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .form-status {
+            margin-top: 16px;
+            padding: 12px 14px;
+            border: 1px solid rgba(207, 92, 80, 0.45);
+            border-radius: 4px;
+            background: rgba(42, 8, 8, 0.45);
+            color: var(--text);
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        .form-success {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 12px 0 4px;
+        }
+
+        .form-success[hidden],
+        .form-status[hidden],
+        #bookRequestForm[hidden] {
+            display: none;
+        }
+
+        .form-success-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(207, 168, 94, 0.45);
+            background: rgba(207, 168, 94, 0.08);
+            color: var(--gold-light);
+            font-size: 1.15rem;
+        }
+
+        .form-success-title {
+            margin: 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.85rem;
+            font-weight: 600;
+            line-height: 1.1;
+            color: var(--text);
+        }
+
+        .form-success-text {
+            margin: 0;
+            max-width: 38ch;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+
+        .form-success-btn {
+            margin-top: 6px;
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .form-success-btn:hover {
+            border-color: var(--border-hot);
+            background: rgba(139, 0, 0, 0.16);
+        }
+
         /* ── FOOTER ── */
         footer {
             border-top: 1px solid var(--border);
@@ -6183,22 +6264,29 @@
             <div class="contact-form-wrap reveal-right">
                 <div class="form-title">Book Request</div>
                 <div class="form-sub">Tell us what you're looking for</div>
-                <form action="https://getform.io/f/bnlxmmzb" method="POST">
+                <form id="bookRequestForm" action="https://getform.io/f/bnlxmmzb" method="POST">
                     <div class="form-group">
-                        <label class="form-label">Your Name</label>
-                        <input type="text" name="name" class="form-control" placeholder="e.g. John Carter" required>
+                        <label class="form-label" for="bookRequestName">Your Name</label>
+                        <input id="bookRequestName" type="text" name="name" class="form-control" placeholder="e.g. John Carter" required>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Email Address (optional)</label>
-                        <input type="email" name="email" class="form-control" placeholder="you@example.com (optional)">
+                        <label class="form-label" for="bookRequestEmail">Email Address (optional)</label>
+                        <input id="bookRequestEmail" type="email" name="email" class="form-control" placeholder="you@example.com (optional)">
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Book Request</label>
-                        <textarea name="message" class="form-control"
+                        <label class="form-label" for="bookRequestMessage">Book Request</label>
+                        <textarea id="bookRequestMessage" name="message" class="form-control"
                             placeholder="Title, author, or topic you're looking for..." rows="4" required></textarea>
                     </div>
                     <button type="submit" class="submit-btn">Send Request →</button>
+                    <div class="form-status" id="bookRequestStatus" role="alert" hidden></div>
                 </form>
+                <div class="form-success" id="bookRequestSuccess" role="status" aria-live="polite" tabindex="-1" hidden>
+                    <span class="form-success-icon" aria-hidden="true"><i class="fas fa-check"></i></span>
+                    <h3 class="form-success-title">Thank you — request received.</h3>
+                    <p class="form-success-text">We'll look for your book and add it to the library if we can find it. No need to submit again.</p>
+                    <button type="button" class="form-success-btn" id="bookRequestAgain">Send another request</button>
+                </div>
             </div>
         </div>
     </section>
@@ -6290,6 +6378,76 @@
             </div>
         </div>
     </footer>
+
+    <script src="https://forminit.com/sdk/v1/forminit.js"></script>
+    <script>
+        // ── Book request form: submit via Forminit and show an in-page confirmation ──
+        (() => {
+            const form = document.getElementById('bookRequestForm');
+            if (!form) return;
+
+            const success = document.getElementById('bookRequestSuccess');
+            const status = document.getElementById('bookRequestStatus');
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const againBtn = document.getElementById('bookRequestAgain');
+            const submitLabel = submitBtn ? submitBtn.textContent : '';
+            let submitting = false;
+
+            const showError = (message) => {
+                if (!status) return;
+                status.textContent = message;
+                status.hidden = false;
+            };
+
+            form.addEventListener('submit', async (event) => {
+                // Keep native form POST as a fallback if the SDK did not load.
+                if (typeof window.Forminit !== 'function') return;
+                event.preventDefault();
+                if (submitting) return;
+                if (!form.reportValidity()) return;
+
+                submitting = true;
+                if (status) {
+                    status.hidden = true;
+                    status.textContent = '';
+                }
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Sending…';
+                }
+
+                try {
+                    const forminit = new window.Forminit();
+                    const { error } = await forminit.submit('bnlxmmzb', new FormData(form));
+                    if (error) throw new Error(error.message || 'Submission failed');
+
+                    form.hidden = true;
+                    if (success) {
+                        success.hidden = false;
+                        success.focus();
+                    }
+                } catch (error) {
+                    showError('Your request could not be sent. Please check your connection and try again.');
+                } finally {
+                    submitting = false;
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = submitLabel;
+                    }
+                }
+            });
+
+            if (againBtn) {
+                againBtn.addEventListener('click', () => {
+                    if (success) success.hidden = true;
+                    form.hidden = false;
+                    form.reset();
+                    const firstField = form.querySelector('input, textarea');
+                    if (firstField) firstField.focus();
+                });
+            }
+        })();
+    </script>
 
     <script>
         // ── Sticky header ──
